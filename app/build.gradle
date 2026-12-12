@@ -1,0 +1,57 @@
+plugins { id 'com.android.application' }
+
+// Signing details live in keystore.properties at the repo root: gitignored, never committed.
+def signingProps = new Properties()
+def signingPropsFile = rootProject.file('keystore.properties')
+if (signingPropsFile.exists()) signingPropsFile.withInputStream { signingProps.load(it) }
+
+android {
+    namespace 'app.kayan.store'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'app.kayan.store'
+        minSdk 24
+        targetSdk 36
+        versionCode 8
+        versionName '2.5'
+    }
+
+    signingConfigs {
+        release {
+            if (signingPropsFile.exists()) {
+                storeFile file(signingProps['storeFile'])
+                storePassword signingProps['storePassword']
+                keyAlias signingProps['keyAlias']
+                keyPassword signingProps['keyPassword']
+            }
+        }
+    }
+
+    buildTypes {
+        debug { }
+        release {
+            minifyEnabled false
+            signingConfig signingPropsFile.exists() ? signingConfigs.release : null
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    testOptions {
+        unitTests {
+            includeAndroidResources = true
+            all { it.maxHeapSize = '512m' }
+        }
+    }
+
+    lint { abortOnError false }
+}
+
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.robolectric:robolectric:4.14.1'
+}

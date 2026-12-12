@@ -1,0 +1,130 @@
+{
+ "Wireless Headphones": {
+  "hero": "img/kayan-01-headphones.webp",
+  "detail": "img/kayan-01-headphones@d.webp"
+ },
+ "Mechanical Keyboard": {
+  "hero": "img/kayan-02-keyboard.webp",
+  "detail": "img/kayan-02-keyboard@d.webp"
+ },
+ "USB-C Charger 65W": {
+  "hero": "img/kayan-03-charger.webp",
+  "detail": "img/kayan-03-charger@d.webp"
+ },
+ "Running Shoes": {
+  "hero": "img/kayan-04-shoes.webp",
+  "detail": "img/kayan-04-shoes@d.webp"
+ },
+ "Denim Jacket": {
+  "hero": "img/kayan-05-jacket.webp",
+  "detail": "img/kayan-05-jacket@d.webp"
+ },
+ "Cotton T-Shirt": {
+  "hero": "img/kayan-06-tshirt.webp",
+  "detail": "img/kayan-06-tshirt@d.webp"
+ },
+ "Stainless Water Bottle": {
+  "hero": "img/kayan-07-bottle.webp",
+  "detail": "img/kayan-07-bottle@d.webp"
+ },
+ "Desk Lamp": {
+  "hero": "img/kayan-08-lamp.webp",
+  "detail": "img/kayan-08-lamp@d.webp"
+ },
+ "Portable Speaker": {
+  "hero": "img/kayan-speaker.webp",
+  "detail": "img/kayan-speaker@d.webp"
+ },
+ "Instant Camera": {
+  "hero": "img/kayan-camera.webp",
+  "detail": "img/kayan-camera@d.webp"
+ },
+ "Earbuds": {
+  "hero": "img/kayan-earbuds.webp",
+  "detail": "img/kayan-earbuds@d.webp"
+ },
+ "Canvas Tote": {
+  "hero": "img/kayan-tote.webp",
+  "detail": "img/kayan-tote@d.webp"
+ },
+ "Wool Overshirt": {
+  "hero": "img/kayan-overshirt.webp",
+  "detail": "img/kayan-overshirt@d.webp"
+ },
+ "Leather Belt": {
+  "hero": "img/kayan-belt.webp",
+  "detail": "img/kayan-belt@d.webp"
+ },
+ "Stoneware Vase": {
+  "hero": "img/kayan-vase.webp",
+  "detail": "img/kayan-vase@d.webp"
+ },
+ "Linen Throw": {
+  "hero": "img/kayan-throw.webp",
+  "detail": "img/kayan-throw@d.webp"
+ },
+ "Wall Clock": {
+  "hero": "img/kayan-clock.webp",
+  "detail": "img/kayan-clock@d.webp"
+ },
+ "Oak Side Table": {
+  "hero": "img/kayan-table.webp",
+  "detail": "img/kayan-table@d.webp"
+ },
+ "Cast Iron Skillet": {
+  "hero": "img/kayan-skillet.webp",
+  "detail": "img/kayan-skillet@d.webp"
+ },
+ "Pour-Over Kettle": {
+  "hero": "img/kayan-kettle.webp",
+  "detail": "img/kayan-kettle@d.webp"
+ },
+ "Chef's Knife": {
+  "hero": "img/kayan-knife.webp",
+  "detail": "img/kayan-knife@d.webp"
+ },
+ "Mortar and Pestle": {
+  "hero": "img/kayan-mortar.webp",
+  "detail": "img/kayan-mortar@d.webp"
+ },
+ "Stoneware Mugs": {
+  "hero": "img/kayan-mugs.webp",
+  "detail": "img/kayan-mugs@d.webp"
+ },
+ "Linen Apron": {
+  "hero": "img/kayan-apron.webp",
+  "detail": "img/kayan-apron@d.webp"
+ },
+ "Weekender Bag": {
+  "hero": "img/kayan-weekender.webp",
+  "detail": "img/kayan-weekender@d.webp"
+ },
+ "Passport Wallet": {
+  "hero": "img/kayan-wallet.webp",
+  "detail": "img/kayan-wallet@d.webp"
+ },
+ "Packing Cubes": {
+  "hero": "img/kayan-cubes.webp",
+  "detail": "img/kayan-cubes@d.webp"
+ },
+ "Insulated Flask": {
+  "hero": "img/kayan-flask.webp",
+  "detail": "img/kayan-flask@d.webp"
+ },
+ "Linen Notebook": {
+  "hero": "img/kayan-notebook.webp",
+  "detail": "img/kayan-notebook@d.webp"
+ },
+ "Brass Pen": {
+  "hero": "img/kayan-pen.webp",
+  "detail": "img/kayan-pen@d.webp"
+ },
+ "Desk Tray": {
+  "hero": "img/kayan-tray.webp",
+  "detail": "img/kayan-tray@d.webp"
+ },
+ "Pocket Notebooks": {
+  "hero": "img/kayan-notes.webp",
+  "detail": "img/kayan-notes@d.webp"
+ }
+}

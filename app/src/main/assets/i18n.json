@@ -1,0 +1,614 @@
+{
+ "nav.home": {
+  "en": "Home",
+  "ar": "الرئيسية"
+ },
+ "nav.shop": {
+  "en": "Shop",
+  "ar": "المتجر"
+ },
+ "nav.bag": {
+  "en": "Bag",
+  "ar": "الشنطة"
+ },
+ "nav.wishlist": {
+  "en": "Wishlist",
+  "ar": "المفضلة"
+ },
+ "nav.account": {
+  "en": "Account",
+  "ar": "حسابي"
+ },
+ "nav.back": {
+  "en": "Back",
+  "ar": "رجوع"
+ },
+ "lang.other": {
+  "en": "العربية",
+  "ar": "English"
+ },
+ "unit.pieces": {
+  "en": "pieces",
+  "ar": "قطعة"
+ },
+ "unit.piece": {
+  "en": "piece",
+  "ar": "قطعة"
+ },
+ "home.eyebrow": {
+  "en": "Beni Suef · small batch · since 2026",
+  "ar": "بني سويف · دفعات صغيرة · من ٢٠٢٦"
+ },
+ "home.note": {
+  "en": "Thirty-two objects across six departments, chosen slowly.",
+  "ar": "اتنين وتلاتين حاجة في ست أقسام، مختارين على مهل."
+ },
+ "home.title.a": {
+  "en": "Objects that earn their",
+  "ar": "حاجات تستاهل"
+ },
+ "home.title.b": {
+  "en": "place",
+  "ar": "مكانها"
+ },
+ "home.cta": {
+  "en": "Enter the shop",
+  "ar": "ادخل المتجر"
+ },
+ "home.ship": {
+  "en": "1-2 days in Beni Suef · 2-3 in Cairo and Giza",
+  "ar": "يوم لـ٢ في بني سويف · ٢-٣ أيام في القاهرة والجيزة"
+ },
+ "home.depts": {
+  "en": "Six departments",
+  "ar": "ست أقسام"
+ },
+ "home.seeAll": {
+  "en": "See everything",
+  "ar": "شوف كل حاجة"
+ },
+ "home.shelf": {
+  "en": "This week's shelf",
+  "ar": "رف الأسبوع"
+ },
+ "home.shelfCount": {
+  "en": "{n} of {total} pieces",
+  "ar": "{n} من {total} قطعة"
+ },
+ "shop.eyebrow": {
+  "en": "The whole store",
+  "ar": "المتجر كله"
+ },
+ "shop.title.a": {
+  "en": "Every object,",
+  "ar": "كل حاجة،"
+ },
+ "shop.title.b": {
+  "en": "by department",
+  "ar": "بالقسم"
+ },
+ "shop.lede": {
+  "en": "Six departments, thirty-two pieces. Ships from Beni Suef. Check each piece for stock and checkout for delivery timing.",
+  "ar": "ست أقسام واتنين وتلاتين قطعة. الشحن من بني سويف. تقدر تشوف التوفر على صفحة كل قطعة ومدة التوصيل عند تأكيد الطلب."
+ },
+ "shop.search": {
+  "en": "Search: kettle, linen, travel…",
+  "ar": "دوّر: كاتل، كتان، سفر…"
+ },
+ "shop.all": {
+  "en": "All",
+  "ar": "الكل"
+ },
+ "shop.empty": {
+  "en": "Nothing on the shelf matches that.",
+  "ar": "مفيش حاجة على الرف بالوصف ده."
+ },
+ "shop.count": {
+  "en": "{n} pieces",
+  "ar": "{n} قطعة"
+ },
+ "pdp.add": {
+  "en": "Add to bag",
+  "ar": "ضيف للشنطة"
+ },
+ "pdp.stock": {
+  "en": "In stock · {n}",
+  "ar": "متاح · {n}"
+ },
+ "pdp.low": {
+  "en": "Only {n} left",
+  "ar": "فاضل {n} بس"
+ },
+ "pdp.out": {
+  "en": "Sold out",
+  "ar": "خلص"
+ },
+ "pdp.gallery": {
+  "en": "Gallery",
+  "ar": "الصور"
+ },
+ "pdp.related": {
+  "en": "More from {dept}",
+  "ar": "كمان من {dept}"
+ },
+ "pdp.qty": {
+  "en": "Quantity",
+  "ar": "الكمية"
+ },
+ "pdp.notFound": {
+  "en": "Piece not found",
+  "ar": "القطعة مش موجودة"
+ },
+ "pdp.notFoundBody": {
+  "en": "That piece is not on the shelf any more.",
+  "ar": "القطعة دي مش على الرف خلاص."
+ },
+ "pdp.browse": {
+  "en": "Browse the shelf",
+  "ar": "اتفرج على الرف"
+ },
+ "bag.title": {
+  "en": "Your bag",
+  "ar": "شنطتك"
+ },
+ "bag.empty": {
+  "en": "Your bag is empty.",
+  "ar": "الشنطة فاضية."
+ },
+ "bag.browse": {
+  "en": "Browse the shelf",
+  "ar": "اتفرج على الرف"
+ },
+ "bag.subtotal": {
+  "en": "Subtotal",
+  "ar": "الإجمالي"
+ },
+ "bag.checkout": {
+  "en": "Checkout",
+  "ar": "إتمام الطلب"
+ },
+ "bag.remove": {
+  "en": "Remove",
+  "ar": "شيل"
+ },
+ "bag.cod": {
+  "en": "Cash on delivery · dispatch in 48 hours",
+  "ar": "الدفع عند الاستلام · الشحن في ٤٨ ساعة"
+ },
+ "bag.low": {
+  "en": "Only {n} left",
+  "ar": "فاضل {n} بس"
+ },
+ "co.title": {
+  "en": "Checkout",
+  "ar": "إتمام الطلب"
+ },
+ "co.name": {
+  "en": "Full name",
+  "ar": "الاسم بالكامل"
+ },
+ "co.email": {
+  "en": "Email",
+  "ar": "الإيميل"
+ },
+ "co.address": {
+  "en": "Address",
+  "ar": "العنوان"
+ },
+ "co.city": {
+  "en": "City",
+  "ar": "المدينة"
+ },
+ "co.phone": {
+  "en": "Phone",
+  "ar": "الموبايل"
+ },
+ "co.summary": {
+  "en": "Order summary",
+  "ar": "ملخص الطلب"
+ },
+ "co.place": {
+  "en": "Place order",
+  "ar": "أكّد الطلب"
+ },
+ "co.placing": {
+  "en": "Placing…",
+  "ar": "بنسجل الطلب…"
+ },
+ "co.errName": {
+  "en": "At least 3 characters.",
+  "ar": "٣ حروف على الأقل."
+ },
+ "co.errEmail": {
+  "en": "Check the email address.",
+  "ar": "راجع الإيميل."
+ },
+ "co.errAddress": {
+  "en": "At least 6 characters.",
+  "ar": "٦ حروف على الأقل."
+ },
+ "co.errCity": {
+  "en": "At least 2 characters.",
+  "ar": "حرفين على الأقل."
+ },
+ "co.errPhone": {
+  "en": "At least 8 digits.",
+  "ar": "٨ أرقام على الأقل."
+ },
+ "co.errSummary": {
+  "en": "Check the marked fields.",
+  "ar": "راجع الحقول المعلّمة."
+ },
+ "co.errGeneric": {
+  "en": "We could not place the order.",
+  "ar": "مقدرناش نسجل الطلب."
+ },
+ "co.errNetwork": {
+  "en": "Network error. Try again.",
+  "ar": "مشكلة في الشبكة. جرّب تاني."
+ },
+ "co.emptyBag": {
+  "en": "Your bag is empty.",
+  "ar": "الشنطة فاضية."
+ },
+ "ord.placed": {
+  "en": "Order placed",
+  "ar": "تم تسجيل الطلب"
+ },
+ "ord.confirmed": {
+  "en": "Order {code} is in.",
+  "ar": "الطلب {code} اتسجل."
+ },
+ "ord.placedOn": {
+  "en": "Placed {date}",
+  "ar": "اتسجل في {date}"
+ },
+ "ord.code": {
+  "en": "Order number",
+  "ar": "رقم الطلب"
+ },
+ "ord.status": {
+  "en": "Status",
+  "ar": "الحالة"
+ },
+ "ord.step.placed": {
+  "en": "Placed",
+  "ar": "اتسجل"
+ },
+ "ord.step.packed": {
+  "en": "Packed",
+  "ar": "اتجهز"
+ },
+ "ord.step.shipped": {
+  "en": "Shipped",
+  "ar": "اتشحن"
+ },
+ "ord.step.delivered": {
+  "en": "Delivered",
+  "ar": "اتسلّم"
+ },
+ "ord.items": {
+  "en": "Pieces",
+  "ar": "القطع"
+ },
+ "ord.total": {
+  "en": "Total",
+  "ar": "الإجمالي"
+ },
+ "ord.delivery": {
+  "en": "Cash on delivery · the courier calls before arriving",
+  "ar": "الدفع عند الاستلام · المندوب بيتصل قبل ما يوصل"
+ },
+ "ord.track": {
+  "en": "Track this order",
+  "ar": "تابع الطلب"
+ },
+ "ord.keep": {
+  "en": "Keep shopping",
+  "ar": "كمّل تسوق"
+ },
+ "trk.title": {
+  "en": "Track an order",
+  "ar": "تابع طلبك"
+ },
+ "trk.lede": {
+  "en": "Enter the order number and the email you used.",
+  "ar": "اكتب رقم الطلب والإيميل اللي استخدمته."
+ },
+ "trk.order": {
+  "en": "Order number",
+  "ar": "رقم الطلب"
+ },
+ "trk.email": {
+  "en": "Email",
+  "ar": "الإيميل"
+ },
+ "trk.find": {
+  "en": "Find order",
+  "ar": "دوّر على الطلب"
+ },
+ "trk.looking": {
+  "en": "Looking…",
+  "ar": "بندوّر…"
+ },
+ "trk.notFound": {
+  "en": "No order with that number and email.",
+  "ar": "مفيش طلب بالرقم والإيميل دول."
+ },
+ "trk.errCode": {
+  "en": "Order numbers are 8 characters.",
+  "ar": "رقم الطلب ٨ حروف."
+ },
+ "trk.errEmail": {
+  "en": "Check the email address.",
+  "ar": "راجع الإيميل."
+ },
+ "trk.netErr": {
+  "en": "Network error. Try again.",
+  "ar": "مشكلة في الشبكة. جرّب تاني."
+ },
+ "acc.title": {
+  "en": "Account",
+  "ar": "حسابي"
+ },
+ "acc.signin": {
+  "en": "Sign in",
+  "ar": "تسجيل الدخول"
+ },
+ "acc.signup": {
+  "en": "Create account",
+  "ar": "حساب جديد"
+ },
+ "acc.email": {
+  "en": "Email",
+  "ar": "الإيميل"
+ },
+ "acc.password": {
+  "en": "Password",
+  "ar": "الباسورد"
+ },
+ "acc.name": {
+  "en": "Name",
+  "ar": "الاسم"
+ },
+ "acc.welcome": {
+  "en": "Welcome, {name}",
+  "ar": "أهلًا {name}"
+ },
+ "acc.orders": {
+  "en": "My orders",
+  "ar": "طلباتي"
+ },
+ "acc.addresses": {
+  "en": "Addresses",
+  "ar": "العناوين"
+ },
+ "acc.signout": {
+  "en": "Sign out",
+  "ar": "خروج"
+ },
+ "acc.noOrders": {
+  "en": "No orders yet.",
+  "ar": "مفيش طلبات لسه."
+ },
+ "acc.noAddresses": {
+  "en": "No saved addresses.",
+  "ar": "مفيش عناوين محفوظة."
+ },
+ "acc.errWrong": {
+  "en": "Wrong email or password.",
+  "ar": "الإيميل أو الباسورد غلط."
+ },
+ "acc.errExists": {
+  "en": "That email is already registered.",
+  "ar": "الإيميل ده متسجل قبل كده."
+ },
+ "acc.errEmail": {
+  "en": "Check the email address.",
+  "ar": "راجع الإيميل."
+ },
+ "acc.errPassword": {
+  "en": "At least 6 characters.",
+  "ar": "٦ حروف على الأقل."
+ },
+ "acc.errName": {
+  "en": "At least 3 characters.",
+  "ar": "٣ حروف على الأقل."
+ },
+ "acc.addAddress": {
+  "en": "Add address",
+  "ar": "ضيف عنوان"
+ },
+ "acc.label": {
+  "en": "Label (Home, Work)",
+  "ar": "الاسم (البيت، الشغل)"
+ },
+ "acc.viewOrder": {
+  "en": "View",
+  "ar": "اعرض"
+ },
+ "acc.remove": {
+  "en": "Remove",
+  "ar": "شيل"
+ },
+ "acc.lede": {
+  "en": "Sign in to see your orders and saved addresses.",
+  "ar": "سجّل الدخول تشوف طلباتك وعناوينك."
+ },
+ "acc.signedIn": {
+  "en": "Signed in as",
+  "ar": "مسجل دخول كـ"
+ },
+ "wish.title": {
+  "en": "Wishlist",
+  "ar": "المفضلة"
+ },
+ "wish.empty": {
+  "en": "Nothing saved yet.",
+  "ar": "مفيش حاجة محفوظة لسه."
+ },
+ "wish.saved": {
+  "en": "Saved to wishlist",
+  "ar": "اتحفظ في المفضلة"
+ },
+ "wish.removed": {
+  "en": "Removed from wishlist",
+  "ar": "اتشال من المفضلة"
+ },
+ "wish.browse": {
+  "en": "Browse the shelf",
+  "ar": "اتفرج على الرف"
+ },
+ "common.loading": {
+  "en": "Loading…",
+  "ar": "بيحمّل…"
+ },
+ "common.retry": {
+  "en": "Try again",
+  "ar": "جرّب تاني"
+ },
+ "common.netError": {
+  "en": "Could not reach the store. Check your connection.",
+  "ar": "مش قادر أوصل للمتجر. راجع الشبكة."
+ },
+ "pdp.choose": {
+  "en": "Choose",
+  "ar": "اختر"
+ },
+ "pdp.variantStock": {
+  "en": "{n} left",
+  "ar": "باقي {n}"
+ },
+ "pdp.reviews": {
+  "en": "Reviews",
+  "ar": "التقييمات"
+ },
+ "pdp.noReviews": {
+  "en": "No reviews yet.",
+  "ar": "لا تقييمات بعد."
+ },
+ "pdp.verified": {
+  "en": "Verified purchase",
+  "ar": "شراء موثّق"
+ },
+ "co.orderNote": {
+  "en": "Cash on delivery. Your order is saved with the shop and confirmed by phone before it ships.",
+  "ar": "الدفع عند الاستلام. طلبك يُسجَّل عند المتجر ويُتأكد منه بالتليفون قبل الشحن."
+ },
+ "co.delivery": {
+  "en": "Delivery",
+  "ar": "التوصيل"
+ },
+ "co.zone": {
+  "en": "Delivery zone",
+  "ar": "منطقة التوصيل"
+ },
+ "co.coupon": {
+  "en": "Coupon code",
+  "ar": "كود الخصم"
+ },
+ "co.apply": {
+  "en": "Apply",
+  "ar": "تطبيق"
+ },
+ "co.couponOk": {
+  "en": "Code applied.",
+  "ar": "تم تطبيق الكود."
+ },
+ "co.couponBad": {
+  "en": "That code cannot be used.",
+  "ar": "الكود غير صالح."
+ },
+ "co.subtotal": {
+  "en": "Subtotal",
+  "ar": "المجموع"
+ },
+ "co.discount": {
+  "en": "Discount",
+  "ar": "الخصم"
+ },
+ "co.total": {
+  "en": "Total",
+  "ar": "الإجمالي"
+ },
+ "co.free": {
+  "en": "Free",
+  "ar": "مجانًا"
+ },
+ "co.eta": {
+  "en": "Arrives in {min}-{max} days",
+  "ar": "يوصل في {min}-{max} أيام"
+ },
+ "ord.note": {
+  "en": "Keep this number. The shop updates it as the order moves.",
+  "ar": "احتفظ بالرقم. المتجر يحدّثه مع كل خطوة."
+ },
+ "ord.timeline": {
+  "en": "Order history",
+  "ar": "سجل الطلب"
+ },
+ "status.placed": {
+  "en": "Placed",
+  "ar": "تم الطلب"
+ },
+ "status.confirmed": {
+  "en": "Confirmed",
+  "ar": "تم التأكيد"
+ },
+ "status.packed": {
+  "en": "Packed",
+  "ar": "تم التجهيز"
+ },
+ "status.shipped": {
+  "en": "Shipped",
+  "ar": "في الطريق"
+ },
+ "status.delivered": {
+  "en": "Delivered",
+  "ar": "تم التسليم"
+ },
+ "status.cancelled": {
+  "en": "Cancelled",
+  "ar": "ملغي"
+ },
+ "status.returned": {
+  "en": "Returned",
+  "ar": "مرتجع"
+ },
+ "acc.deleteTitle": {
+  "en": "Delete account",
+  "ar": "حذف الحساب"
+ },
+ "acc.deleteWhy": {
+  "en": "Deleting removes your name, email, password, saved addresses and wishlist. Past orders stay in the shop's records with your details removed.",
+  "ar": "الحذف بيشيل اسمك وإيميلك والباسورد والعناوين وقائمة الأمنيات. الطلبات القديمة بتفضل في سجلات المتجر من غير بياناتك."
+ },
+ "acc.deleteAccount": {
+  "en": "Delete my account",
+  "ar": "احذف حسابي"
+ },
+ "acc.deleteWarn": {
+  "en": "This cannot be undone. Delete the account now?",
+  "ar": "مش هينفع ترجع بعده. تحذف الحساب دلوقتي؟"
+ },
+ "acc.deleteYes": {
+  "en": "Yes, delete",
+  "ar": "أيوه، احذف"
+ },
+ "acc.deleteCancel": {
+  "en": "Keep account",
+  "ar": "سيب الحساب"
+ },
+ "acc.deleting": {
+  "en": "Deleting…",
+  "ar": "بنحذف…"
+ },
+ "acc.deleteFail": {
+  "en": "Could not delete the account. Try again.",
+  "ar": "مقدرناش نحذف الحساب. جرّب تاني."
+ },
+ "acc.deleted": {
+  "en": "Your account was deleted. Past orders stay with your details removed.",
+  "ar": "اتحذف حسابك. الطلبات القديمة فضلت من غير بياناتك."
+ }
+}
