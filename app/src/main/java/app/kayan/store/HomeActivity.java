@@ -7,8 +7,6 @@ import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
-import android.widget.HorizontalScrollView;
-import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -18,13 +16,7 @@ import java.util.List;
 /** Departments, the week's shelf, and the way into the shop. */
 public class HomeActivity extends BaseActivity {
 
-    private HorizontalScrollView shelfScroll;
-    private LinearLayout shelf;
-    private TextView shelfCount;
-    private AspectFrame cover;
-    private ImageView coverPhoto;
-    private TextView coverCaption;
-    private final List<TextView> departmentCounts = new ArrayList<>();
+    private TwoColGrid shelf;
     private LinearLayout shelfHeader;
     private List<Product> products = new ArrayList<>();
     private boolean loaded = false;
@@ -52,37 +44,19 @@ public class HomeActivity extends BaseActivity {
         android.text.SpannableString head = new android.text.SpannableString(headA + " " + headB);
         head.setSpan(new android.text.style.ForegroundColorSpan(Theme.ACCENT), headA.length() + 1, head.length(),
                 android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        TextView hero = Ui.display(this, "", 42f, Theme.INK);
+        TextView hero = Ui.display(this, "", 33f, Theme.INK);
         hero.setText(head);
         hero.setLineSpacing(dp(2), 1f);
         page.addView(hero, Ui.matchWrap());
 
-        page.addView(Ui.spacer(this, 16));
-        cover = new AspectFrame(this).ratio(.95f);
-        cover.setBackgroundColor(Theme.PAPER2);
-        coverPhoto = new ImageView(this);
-        coverPhoto.setScaleType(ImageView.ScaleType.CENTER_CROP);
-        FrameLayout photoStage = new FrameLayout(this);
-        cover.addView(photoStage);
-        photoStage.addView(coverPhoto, new FrameLayout.LayoutParams(-1, -1));
-        coverCaption = Ui.label(this, "");
-        coverCaption.setBackgroundColor(Theme.PAPER);
-        coverCaption.setMaxLines(2);
-        Ui.pad(coverCaption, this, 10, 8, 10, 8);
-        photoStage.addView(coverCaption, new FrameLayout.LayoutParams(-2, -2, Gravity.TOP | Gravity.START));
-        cover.setVisibility(View.GONE);
-        page.addView(cover, Ui.matchWrap());
-        TextView cta = Ui.button(this, Lang.t("home.cta") + (Lang.ar() ? "   ←" : "   →"), true);
+        page.addView(Ui.spacer(this, 20));
+        TextView cta = Ui.button(this, Lang.t("home.cta"), false);
         cta.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
                 Nav.tab(HomeActivity.this, ShopActivity.class);
             }
         });
-        LinearLayout.LayoutParams callToAction = Ui.matchWrap();
-        callToAction.topMargin = -dp(12);
-        callToAction.setMarginStart(dp(8));
-        callToAction.setMarginEnd(dp(8));
-        page.addView(cta, callToAction);
+        page.addView(cta, Ui.matchWrap());
 
         page.addView(Ui.spacer(this, 12));
         TextView ship = Ui.body(this, Lang.t("home.ship"), 12f, Theme.INK_SOFT);
@@ -105,15 +79,8 @@ public class HomeActivity extends BaseActivity {
         page.addView(shelfHeader, Ui.matchWrap());
         page.addView(Ui.spacer(this, 14));
 
-        shelfCount = Ui.label(this, "");
-        shelfCount.setTextDirection(View.TEXT_DIRECTION_LTR);
-        shelfHeader.addView(shelfCount);
-        shelfScroll = new HorizontalScrollView(this);
-        shelfScroll.setHorizontalScrollBarEnabled(true);
-        shelf = Ui.row(this);
-        shelfScroll.addView(shelf, new FrameLayout.LayoutParams(-2, -2));
-        shelfScroll.setOnScrollChangeListener((v, x, y, ox, oy) -> paintShelfPosition());
-        page.addView(shelfScroll, Ui.matchWrap());
+        shelf = new TwoColGrid(this);
+        page.addView(shelf, Ui.matchWrap());
 
         page.addView(Ui.spacer(this, 26));
         page.addView(Ui.hairline(this), Ui.matchWrap());
@@ -125,16 +92,16 @@ public class HomeActivity extends BaseActivity {
 
     private View marquee() {
         LinearLayout box = Ui.row(this);
-        box.setBackground(Theme.round(this, Theme.INK, 0));
+        box.setBackground(Theme.outline(this, Theme.PAPER2, Theme.LINE_SOFT, 1f, 4));
         box.setPaddingRelative(dp(14), dp(11), dp(14), dp(11));
         FlowRow strip = new FlowRow(this).gap(8, 6);
         for (int i = 0; i < Cat.ALL.length; i++) {
             TextView t = Ui.text(this, Cat.ALL[i].displayName().toUpperCase(Lang.ar() ? new java.util.Locale("ar") : java.util.Locale.US),
-                    10f, Theme.PAPER, Theme.bodyStrong(this));
+                    10f, Theme.INK_SOFT, Theme.bodyStrong(this));
             t.setLetterSpacing(0.14f);
             strip.addView(t);
             if (i < Cat.ALL.length - 1) {
-                TextView dot = Ui.text(this, "·", 10f, 0xFFF49273, Theme.body(this));
+                TextView dot = Ui.text(this, "·", 10f, Theme.INK_MUTE, Theme.body(this));
                 dot.setPadding(dp(8), 0, dp(8), 0);
                 strip.addView(dot);
             }
@@ -145,11 +112,11 @@ public class HomeActivity extends BaseActivity {
 
     private LinearLayout sectionHeader(String title, String action, final Runnable onClick) {
         LinearLayout row = Ui.row(this);
-        TextView t = Ui.display(this, title, 28f, Theme.INK);
-        row.addView(t, new LinearLayout.LayoutParams(0, -2, 1f));
+        TextView t = Ui.display(this, title, 21f, Theme.INK);
+        row.addView(t);
+        row.addView(Ui.fill(this, 1));
         if (!action.isEmpty()) {
             LinearLayout link = Ui.row(this);
-            link.setMinimumHeight(dp(48));
             TextView a = Ui.label(this, action);
             a.setTextColor(Theme.INK);
             link.addView(a);
@@ -168,28 +135,36 @@ public class HomeActivity extends BaseActivity {
     }
 
     private View departments() {
-        LinearLayout index = Ui.column(this);
+        TwoColGrid grid = new TwoColGrid(this).gap(10, 10);
         for (int i = 0; i < Cat.ALL.length; i++) {
             final Cat c = Cat.ALL[i];
-            boolean lead = i == 0;
-            index.addView(Ui.hairline(this), Ui.matchWrap());
-            LinearLayout row = Ui.row(this);
-            row.setMinimumHeight(dp(59));
-            row.setBackgroundColor(lead ? Theme.INK : Theme.PAPER);
-            Ui.pad(row, this, 9, 8, 9, 8);
-            TextView number = Ui.text(this, String.format(java.util.Locale.US, "%02d", i + 1), 11f,
-                    lead ? Theme.PAPER2 : Theme.INK_SOFT, Theme.body(this));
-            row.addView(number, new LinearLayout.LayoutParams(dp(32), -2));
-            row.addView(Ui.display(this, c.displayName(), 24f, lead ? Theme.PAPER : Theme.INK),
-                    new LinearLayout.LayoutParams(0, -2, 1f));
-            TextView count = Ui.text(this, countLabel(c.slug), 11f, lead ? Theme.PAPER2 : Theme.INK_SOFT, Theme.bodyStrong(this));
-            row.addView(count);
-            departmentCounts.add(count);
-            row.setOnClickListener(v -> Nav.shop(HomeActivity.this, c.slug));
-            index.addView(row, Ui.matchWrap());
+            LinearLayout tile = Ui.column(this);
+            tile.setBackground(Theme.round(this, c.tint, 4));
+            tile.setPadding(dp(14), dp(13), dp(14), dp(15));
+            TextView num = Ui.text(this, String.format(java.util.Locale.US, "%02d", i + 1), 10f, Theme.alpha(c.accent, 0.75f), Theme.body(this));
+            LinearLayout.LayoutParams nlp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            num.setGravity(Gravity.END);
+            tile.addView(num, Ui.matchWrap());
+            tile.addView(Ui.spacer(this, 26));
+            TextView name = Ui.display(this, c.displayName(), 19f, Theme.INK);
+            tile.addView(name, Ui.matchWrap());
+            TextView count = Ui.text(this, countLabel(c.slug), 9.5f, Theme.alpha(c.accent, 0.95f), Theme.bodyStrong(this));
+            count.setLetterSpacing(0.1f);
+            count.setPadding(0, dp(5), 0, 0);
+            tile.addView(count, Ui.matchWrap());
+            View line = new View(this);
+            line.setBackgroundColor(c.accent);
+            LinearLayout.LayoutParams llp = new LinearLayout.LayoutParams(dp(26), dp(2));
+            llp.topMargin = dp(8);
+            tile.addView(line, llp);
+            tile.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    Nav.shop(HomeActivity.this, c.slug);
+                }
+            });
+            grid.addView(tile, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         }
-        index.addView(Ui.hairline(this), Ui.matchWrap());
-        return index;
+        return grid;
     }
 
     private String countLabel(String slug) {
@@ -211,44 +186,38 @@ public class HomeActivity extends BaseActivity {
     }
 
     private void render() {
-        Product hero = null;
-        for (Product p : products) {
-            if (hero == null) hero = p;
-            if ("Wireless Headphones".equals(p.name)) { hero = p; break; }
-        }
-        if (hero != null) {
-            final Product featured = hero;
-            Img.into(coverPhoto, featured, false);
-            coverCaption.setText(featured.displayName() + " · " + Ui.money(featured.price));
-            cover.setOnClickListener(v -> Nav.product(this, featured));
-            cover.setVisibility(View.VISIBLE);
-            cover.post(() -> Ui.arrive(cover));
-        }
-        List<Product> picks = new ArrayList<>();
-        String[] names = {"Wireless Headphones", "Weekender Bag", "Pour-Over Kettle", "Linen Throw",
-                "Cast Iron Skillet", "Instant Camera", "Oak Side Table", "Brass Pen"};
-        for (String name : names) for (Product p : products) {
-            if (name.equals(p.name)) { picks.add(p); break; }
-        }
-        for (Product p : products) if (picks.size() < 8 && !picks.contains(p)) picks.add(p);
         shelf.removeAllViews();
-        int width = Math.min(dp(350), Math.round(getResources().getDisplayMetrics().widthPixels * .77f));
-        for (Product p : picks) {
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(width, -2);
-            lp.setMarginEnd(dp(12));
-            shelf.addView(card(p), lp);
+        for (int i = 0; i < Math.min(8, products.size()); i++) {
+            shelf.addView(card(products.get(i)));
         }
-        shelfScroll.post(() -> paintShelfPosition());
-        for (int i = 0; i < departmentCounts.size(); i++) departmentCounts.get(i).setText(countLabel(Cat.ALL[i].slug));
+        if (shelfHeader != null) {
+            shelfHeader.removeAllViews();
+            TextView t = Ui.display(this, Lang.t("home.shelf"), 21f, Theme.INK);
+            shelfHeader.addView(t);
+            shelfHeader.addView(Ui.fill(this, 1));
+            TextView count = Ui.label(this, Lang.t("home.shelfCount",
+                    "n", String.valueOf(Math.min(8, products.size())),
+                    "total", String.valueOf(products.size())));
+            shelfHeader.addView(count);
+        }
+        rebuildDepartments();
     }
 
-    private void paintShelfPosition() {
-        int count = shelf.getChildCount();
-        if (count == 0) { shelfCount.setText(""); return; }
-        int offset = Lang.ar() ? Math.max(0, shelf.getWidth() - shelfScroll.getWidth() - shelfScroll.getScrollX()) : shelfScroll.getScrollX();
-        int span = Math.max(1, shelf.getChildAt(0).getWidth() + dp(12));
-        int index = Math.min(count, 1 + Math.round((float) offset / span));
-        shelfCount.setText(String.format(java.util.Locale.US, "%02d / %02d", index, count));
+    private void rebuildDepartments() {
+        // counts live in the tiles; rebuild the grid in place
+        ViewGroup page = (ViewGroup) scrollBody.getChildAt(0);
+        for (int i = 0; i < page.getChildCount(); i++) {
+            View v = page.getChildAt(i);
+            if (v instanceof TwoColGrid) {
+                TwoColGrid g = (TwoColGrid) v;
+                for (int k = 0; k < g.getChildCount(); k++) {
+                    LinearLayout tile = (LinearLayout) g.getChildAt(k);
+                    TextView count = (TextView) tile.getChildAt(3);
+                    count.setText(countLabel(Cat.ALL[k].slug));
+                }
+                break;
+            }
+        }
     }
 
     private View card(Product p) {
@@ -259,16 +228,19 @@ public class HomeActivity extends BaseActivity {
 
             @Override public void onAdd(Product p) {
                 Store.add(p, 1);
-                refreshBag();
+                paintBagAgain();
                 Ui.toast(HomeActivity.this, Lang.ar() ? "اتضاف للشنطة" : "Added to bag");
             }
 
             @Override public void onWish(Product p) {
                 boolean on = Store.toggleWish(p.id);
                 Ui.toast(HomeActivity.this, Lang.t(on ? "wish.saved" : "wish.removed"));
-                for (int i = 0; i < shelf.getChildCount(); i++) ((ProductCard) shelf.getChildAt(i)).paintWish();
+                render();
             }
         });
     }
 
+    private void paintBagAgain() {
+        onResume();
+    }
 }

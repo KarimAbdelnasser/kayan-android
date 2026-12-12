@@ -8,18 +8,20 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
 import android.widget.LinearLayout;
-import android.widget.HorizontalScrollView;
 import android.widget.TextView;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.List;
 
 /** The whole shelf: search, department filters, two columns of plates. */
 public class ShopActivity extends BaseActivity {
 
     private TwoColGrid grid;
-    private LinearLayout chipRow;
-    private HorizontalScrollView chipScroll;
+    private FlowRow chipRow;
+    private FlowRow sortRow;
+    private String sort = "featured";
     private EditText search;
     private TextView countLine;
     private TextView empty;
@@ -53,8 +55,8 @@ public class ShopActivity extends BaseActivity {
         page.addView(Ui.spacer(this, 16));
         page.addView(Ui.kicker(this, Lang.t("shop.eyebrow")), Ui.matchWrap());
         page.addView(Ui.spacer(this, 12));
-        page.addView(Ui.display(this, Lang.t("shop.title.a"), 39f, Theme.INK), Ui.matchWrap());
-        page.addView(Ui.display(this, Lang.t("shop.title.b"), 39f, Theme.ACCENT), Ui.matchWrap());
+        page.addView(Ui.display(this, Lang.t("shop.title.a"), 32f, Theme.INK), Ui.matchWrap());
+        page.addView(Ui.display(this, Lang.t("shop.title.b"), 32f, Theme.ACCENT), Ui.matchWrap());
         page.addView(Ui.spacer(this, 12));
         TextView lede = Ui.body(this, Lang.t("shop.lede"), 13.5f, Theme.INK_SOFT);
         lede.setLineSpacing(dp(3), 1f);
@@ -76,11 +78,12 @@ public class ShopActivity extends BaseActivity {
         page.addView(search, Ui.matchWrap());
 
         page.addView(Ui.spacer(this, 12));
-        chipScroll = new HorizontalScrollView(this);
-        chipScroll.setHorizontalScrollBarEnabled(false);
-        chipRow = Ui.row(this);
-        chipScroll.addView(chipRow, new android.widget.FrameLayout.LayoutParams(-2, -2));
-        page.addView(chipScroll, Ui.matchWrap());
+        chipRow = new FlowRow(this).gap(8, 8);
+        page.addView(chipRow, Ui.matchWrap());
+
+        page.addView(Ui.spacer(this, 10));
+        sortRow = new FlowRow(this).gap(8, 8);
+        page.addView(sortRow, Ui.matchWrap());
 
         page.addView(Ui.spacer(this, 14));
         countLine = Ui.label(this, "");
@@ -119,6 +122,8 @@ public class ShopActivity extends BaseActivity {
             }
             shown.add(p);
         }
+        sortShown(shown);
+        sortChips();
         grid.removeAllViews();
         for (Product p : shown) grid.addView(card(p));
         countLine.setText(Lang.t("shop.count", "n", String.valueOf(shown.size())));
@@ -137,14 +142,54 @@ public class ShopActivity extends BaseActivity {
     }
 
     private ViewGroup.LayoutParams chipLp() {
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-2, -2);
-        lp.setMarginEnd(dp(7));
-        return lp;
+        return new ViewGroup.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+    }
+
+    private void sortShown(List<Product> shown) {
+        if ("priceAsc".equals(sort)) {
+            Collections.sort(shown, new Comparator<Product>() {
+                @Override public int compare(Product a, Product b) { return a.price - b.price; }
+            });
+        } else if ("priceDesc".equals(sort)) {
+            Collections.sort(shown, new Comparator<Product>() {
+                @Override public int compare(Product a, Product b) { return b.price - a.price; }
+            });
+        } else if ("rating".equals(sort)) {
+            Collections.sort(shown, new Comparator<Product>() {
+                @Override public int compare(Product a, Product b) {
+                    return Double.compare(b.rating, a.rating);
+                }
+            });
+        } else if ("name".equals(sort)) {
+            Collections.sort(shown, new Comparator<Product>() {
+                @Override public int compare(Product a, Product b) {
+                    return a.displayName().compareToIgnoreCase(b.displayName());
+                }
+            });
+        }
+    }
+
+    private void sortChips() {
+        if (sortRow == null) return;
+        sortRow.removeAllViews();
+        String[][] opts = {
+                {"featured", "shop.sort.featured"}, {"priceAsc", "shop.sort.priceAsc"},
+                {"priceDesc", "shop.sort.priceDesc"}, {"rating", "shop.sort.rating"},
+                {"name", "shop.sort.name"}};
+        for (final String[] o : opts) {
+            TextView t = Ui.chip(this, Lang.t(o[1]), o[0].equals(sort));
+            t.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    sort = o[0];
+                    render();
+                }
+            });
+            sortRow.addView(t, chipLp());
+        }
     }
 
     private View chip(String label, final String slug) {
         TextView t = Ui.chip(this, label, slug.equals(category));
-        t.setSelected(slug.equals(category));
         t.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
                 category = slug;

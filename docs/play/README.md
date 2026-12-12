@@ -3,7 +3,7 @@
 Everything needed to put KAYAN on Google Play, ready before the US$25 registration is
 paid. Nothing here has been submitted to Google, and no Play account exists.
 
-Version 2.2, versionCode 5, targetSdk 36 (the level Play requires for new apps from
+Version 3.0.0, versionCode 7, targetSdk 36 (the level Play requires for new apps from
 31 August 2026).
 
 ## What is in this folder

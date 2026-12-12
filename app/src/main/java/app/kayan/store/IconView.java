@@ -36,7 +36,7 @@ public class IconView extends View {
         float s = Math.min(w, h);
         float ox = (w - s) / 2f, oy = (h - s) / 2f;
         p.setStyle(filled ? Paint.Style.FILL : Paint.Style.STROKE);
-        p.setStrokeWidth(strokeDp);
+        p.setStrokeWidth(Math.max(1f, s / 24f * strokeDp));
         p.setColor(color);
         p.setStrokeCap(Paint.Cap.ROUND);
         p.setStrokeJoin(Paint.Join.ROUND);

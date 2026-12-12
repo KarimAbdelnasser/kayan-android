@@ -88,8 +88,8 @@
   "ar": "بالقسم"
  },
  "shop.lede": {
-  "en": "Six departments, thirty-two pieces. Ships from Beni Suef. Check each piece for stock and checkout for delivery timing.",
-  "ar": "ست أقسام واتنين وتلاتين قطعة. الشحن من بني سويف. تقدر تشوف التوفر على صفحة كل قطعة ومدة التوصيل عند تأكيد الطلب."
+  "en": "Six departments, thirty-two pieces. Everything here is in stock in Cairo unless it says otherwise, and everything ships in 48 hours.",
+  "ar": "ست أقسام واتنين وتلاتين قطعة. كل حاجة موجودة في القاهرة إلا لو مكتوب غير كده، وكلها بتتشحن في ٤٨ ساعة."
  },
  "shop.search": {
   "en": "Search: kettle, linen, travel…",
@@ -610,5 +610,41 @@
  "acc.deleted": {
   "en": "Your account was deleted. Past orders stay with your details removed.",
   "ar": "اتحذف حسابك. الطلبات القديمة فضلت من غير بياناتك."
+ },
+ "theme.dark": {
+  "en": "Dark",
+  "ar": "غامق"
+ },
+ "theme.light": {
+  "en": "Light",
+  "ar": "فاتح"
+ },
+ "shop.sort.featured": {
+  "en": "Featured",
+  "ar": "المميز"
+ },
+ "shop.sort.priceAsc": {
+  "en": "Price: low to high",
+  "ar": "السعر: من الأقل"
+ },
+ "shop.sort.priceDesc": {
+  "en": "Price: high to low",
+  "ar": "السعر: من الأعلى"
+ },
+ "shop.sort.rating": {
+  "en": "Top rated",
+  "ar": "الأعلى تقييماً"
+ },
+ "shop.sort.name": {
+  "en": "Name",
+  "ar": "الاسم"
+ },
+ "bag.freeLeft": {
+  "en": "{n} away from free delivery",
+  "ar": "فاضل {n} على التوصيل المجاني"
+ },
+ "bag.freeDone": {
+  "en": "Free delivery unlocked",
+  "ar": "التوصيل بقى مجاني"
  }
 }

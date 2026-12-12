@@ -8,12 +8,6 @@ import android.os.Bundle;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.WindowInsets;
-import android.view.WindowManager;
-import android.view.WindowInsetsController;
-import android.graphics.Insets;
-import android.graphics.Rect;
-import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
@@ -28,9 +22,6 @@ public abstract class BaseActivity extends Activity {
     protected int navIndex = -1;
     protected boolean showBack = false;
 
-    private ScrollView viewport;
-    private View tabs;
-    protected boolean imeVisible;
     private TextView bagCount;
     private IconView bagIcon;
 
@@ -40,21 +31,12 @@ public abstract class BaseActivity extends Activity {
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
-        getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE
-                | WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN);
-        if (Build.VERSION.SDK_INT >= 30) {
-            getWindow().setDecorFitsSystemWindows(false);
-            WindowInsetsController controller = getWindow().getDecorView().getWindowInsetsController();
-            if (controller != null) {
-                int darkIcons = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
-                        | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
-                controller.setSystemBarsAppearance(darkIcons, darkIcons);
-            }
-        } else {
-            getWindow().setStatusBarColor(Theme.PAPER);
-            getWindow().setNavigationBarColor(Build.VERSION.SDK_INT >= 26 ? Theme.PAPER : Theme.INK);
-            getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
-                    | (Build.VERSION.SDK_INT >= 26 ? View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR : 0));
+        Theme.apply(this);
+        getWindow().setStatusBarColor(Theme.PAPER);
+        getWindow().setNavigationBarColor(Theme.PAPER);
+        if (Build.VERSION.SDK_INT >= 23) {
+            getWindow().getDecorView().setSystemUiVisibility(
+                    Theme.dark ? 0 : View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
         }
 
         root = new FrameLayout(this);
@@ -68,8 +50,6 @@ public abstract class BaseActivity extends Activity {
         col.addView(topBar(), new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
         ScrollView sv = new ScrollView(this);
-        viewport = sv;
-        sv.setFillViewport(true);
         sv.setClipToPadding(false);
         sv.setVerticalScrollBarEnabled(false);
         scrollBody = new LinearLayout(this);
@@ -84,47 +64,13 @@ public abstract class BaseActivity extends Activity {
         col.addView(stickyBar, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
         if (navIndex >= 0) {
-            tabs = bottomBar();
-            col.addView(tabs, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            col.addView(bottomBar(), new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         }
 
-        if (Build.VERSION.SDK_INT >= 30) root.setOnApplyWindowInsetsListener((v, insets) -> {
-            Insets bars = insets.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
-            Insets keyboard = insets.getInsets(WindowInsets.Type.ime());
-            imeVisible = insets.isVisible(WindowInsets.Type.ime());
-            int bottom = Math.max(bars.bottom, keyboard.bottom);
-            if (v.getPaddingLeft() != bars.left || v.getPaddingRight() != bars.right
-                    || v.getPaddingTop() != bars.top || v.getPaddingBottom() != bottom) {
-                v.setPadding(bars.left, bars.top, bars.right, bottom);
-            }
-            if (tabs != null) tabs.setVisibility(imeVisible ? View.GONE : View.VISIBLE);
-            onKeyboardVisibilityChanged(imeVisible);
-            return WindowInsets.CONSUMED;
-        });
-        // Resize the viewport first, then keep the entire editor above the IME.
-        sv.addOnLayoutChangeListener((v, l, t, r, bottom, ol, ot, or, ob) -> {
-            if (bottom - t != ob - ot) revealEditor();
-        });
-        sv.getViewTreeObserver().addOnGlobalFocusChangeListener((old, next) -> {
-            if (next instanceof EditText) revealEditor();
-        });
         setContentView(root);
-        root.requestApplyInsets();
         root.setFocusableInTouchMode(true);
         root.requestFocus();
         onBuild();
-        if (!(this instanceof HomeActivity)) Ui.arrive(scrollBody);
-    }
-
-    protected void onKeyboardVisibilityChanged(boolean shown) { }
-
-    private void revealEditor() {
-        viewport.post(() -> {
-            View focused = getCurrentFocus();
-            if (!(focused instanceof EditText) || !focused.isShown()) return;
-            Rect rect = new Rect(0, 0, focused.getWidth(), focused.getHeight() + dp(6));
-            focused.requestRectangleOnScreen(rect, true);
-        });
     }
 
     protected abstract void onBuild();
@@ -140,14 +86,13 @@ public abstract class BaseActivity extends Activity {
         bar.setPaddingRelative(Theme.dp(this, 14), Theme.dp(this, 12), Theme.dp(this, 12), Theme.dp(this, 10));
 
         if (showBack) {
-            FrameLayout tap = new FrameLayout(this);
-            IconView back = new IconView(this).icon(IconView.BACK).color(Theme.INK).weight(1.45f);
-            tap.addView(back, new FrameLayout.LayoutParams(dp(22), dp(22), Gravity.CENTER));
-            tap.setContentDescription(Lang.ar() ? "رجوع" : "Back");
-            tap.setOnClickListener(v -> finish());
-            LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(dp(48), dp(48));
-            blp.setMarginEnd(dp(4));
-            bar.addView(tap, blp);
+            IconView back = new IconView(this).icon(IconView.BACK).color(Theme.INK).weight(1.9f);
+            back.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) { finish(); }
+            });
+            LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(Theme.dp(this, 24), Theme.dp(this, 24));
+            blp.setMarginEnd(Theme.dp(this, 8));
+            bar.addView(back, blp);
         }
 
         TextView mark = Ui.text(this, "KAYAN", 15.5f, Theme.INK, Theme.display(this));
@@ -157,8 +102,21 @@ public abstract class BaseActivity extends Activity {
 
 
 
-        TextView langBtn = Ui.ghostButton(this, Lang.t("lang.other"));
-        langBtn.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 12.5f);
+        TextView themeBtn = Ui.pill(this, Lang.t(Theme.dark ? "theme.light" : "theme.dark"), false);
+        themeBtn.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 10f);
+        themeBtn.setPadding(Theme.dp(this, 8), Theme.dp(this, 5), Theme.dp(this, 8), Theme.dp(this, 5));
+        themeBtn.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                Theme.toggleDark(BaseActivity.this);
+                recreate();
+            }
+        });
+        LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        tlp.setMarginEnd(Theme.dp(this, 6));
+        bar.addView(themeBtn, tlp);
+
+        TextView langBtn = Ui.pill(this, Lang.t("lang.other"), false);
+        langBtn.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 10f);
         langBtn.setPadding(Theme.dp(this, 8), Theme.dp(this, 5), Theme.dp(this, 8), Theme.dp(this, 5));
         langBtn.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
@@ -171,8 +129,7 @@ public abstract class BaseActivity extends Activity {
         bar.addView(langBtn, llp);
 
         LinearLayout bag = Ui.row(this);
-        bag.setMinimumHeight(dp(48));
-        bag.setBackground(Theme.outline(this, Theme.PAPER3, Theme.LINE, 1f, 0));
+        bag.setBackground(Theme.outline(this, Theme.PAPER3, Theme.INK, 1f, 999));
         bag.setPaddingRelative(Theme.dp(this, 9), Theme.dp(this, 5), Theme.dp(this, 11), Theme.dp(this, 5));
         bagIcon = new IconView(this).icon(IconView.BAG).color(Theme.INK).weight(1.7f);
         bag.addView(bagIcon, new LinearLayout.LayoutParams(Theme.dp(this, 16), Theme.dp(this, 16)));
@@ -180,7 +137,6 @@ public abstract class BaseActivity extends Activity {
         LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         clp.setMarginStart(Theme.dp(this, 5));
         bag.addView(bagCount, clp);
-        bag.setContentDescription(Lang.t("nav.bag"));
         bag.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
                 startActivity(new Intent(BaseActivity.this, CartActivity.class));
@@ -220,12 +176,12 @@ public abstract class BaseActivity extends Activity {
             final int idx = i;
             boolean sel = i == navIndex;
             LinearLayout item = Ui.column(this);
-            item.setGravity(Gravity.CENTER);
-            item.setMinimumHeight(dp(48));
+            item.setGravity(Gravity.CENTER_HORIZONTAL);
             IconView ic = new IconView(this).icon(icons[i])
                     .color(sel ? Theme.INK : Theme.INK_MUTE)
-                    .weight(sel ? 1.45f : 1.3f);
+                    .weight(sel ? 2.0f : 1.6f);
             if (i == 2) {
+                ic.badge(Store.cartCount());
                 ic.badge(Store.cartCount());
             }
             item.addView(ic, new LinearLayout.LayoutParams(Theme.dp(this, 23), Theme.dp(this, 23)));

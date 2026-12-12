@@ -36,17 +36,13 @@ public class CheckoutActivity extends BaseActivity {
     private int discount = 0;
     private String appliedCode = "";
 
-    @Override protected void onCreate(android.os.Bundle state) {
-        showBack = true;
-        super.onCreate(state);
-    }
-
     @Override protected void onBuild() {
+        showBack = true;
         page = Ui.column(this);
         page.setPaddingRelative(dp(18), dp(6), dp(18), dp(24));
         scrollBody.addView(page, Ui.matchWrap());
 
-        page.addView(Ui.display(this, Lang.t("co.title"), 35f, Theme.INK), Ui.matchWrap());
+        page.addView(Ui.display(this, Lang.t("co.title"), 28f, Theme.INK), Ui.matchWrap());
         page.addView(Ui.spacer(this, 4));
         page.addView(Ui.body(this, Lang.t("co.orderNote"), 12f, Theme.INK_MUTE), Ui.matchWrap());
         page.addView(Ui.spacer(this, 18));
@@ -136,15 +132,7 @@ public class CheckoutActivity extends BaseActivity {
         });
     }
 
-    @Override protected void onKeyboardVisibilityChanged(boolean shown) {
-        if (placeBtn != null) stickyBar.setVisibility(shown ? View.GONE : View.VISIBLE);
-    }
-
-    private void addField(EditText f) {
-        TextView label = Ui.label(this, f.getHint().toString());
-        if (f.getId() == View.NO_ID) f.setId(View.generateViewId());
-        label.setLabelFor(f.getId());
-        page.addView(label, Ui.matchWrap());
+    private void addField(View f) {
         page.addView(f, Ui.matchWrap());
         page.addView(Ui.spacer(this, 10));
     }
@@ -157,9 +145,8 @@ public class CheckoutActivity extends BaseActivity {
             TextView chip = Ui.text(this, z.name + " · " + Ui.money(z.fee), 12f,
                     on ? Theme.PAPER : Theme.INK, Theme.bodyStrong(this));
             chip.setGravity(Gravity.CENTER);
-            chip.setMinHeight(dp(48));
             chip.setPadding(dp(12), dp(8), dp(12), dp(8));
-            chip.setBackground(Theme.outline(this, on ? Theme.INK : Theme.PAPER3, on ? Theme.INK : Theme.LINE, 1f, 0));
+            chip.setBackground(Theme.outline(this, on ? Theme.INK : Theme.PAPER3, on ? Theme.INK : Theme.LINE, 1f, 999));
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             lp.setMarginEnd(dp(8));
             chip.setOnClickListener(new View.OnClickListener() {

@@ -20,12 +20,8 @@ public class TrackActivity extends BaseActivity {
     private TextView findBtn;
     private LinearLayout page;
 
-    @Override protected void onCreate(android.os.Bundle state) {
-        showBack = true;
-        super.onCreate(state);
-    }
-
     @Override protected void onBuild() {
+        showBack = true;
         page = Ui.column(this);
         page.setPaddingRelative(dp(18), dp(8), dp(18), dp(28));
         scrollBody.addView(page, Ui.matchWrap());

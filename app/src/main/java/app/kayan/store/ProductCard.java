@@ -28,7 +28,7 @@ public class ProductCard extends LinearLayout {
         setOrientation(VERTICAL);
 
         AspectFrame plate = new AspectFrame(c).ratio(1.25f);
-        plate.setBackground(Theme.round(c, Theme.PAPER2, 0));
+        plate.setBackground(Theme.outline(c, Theme.PAPER2, Theme.LINE_SOFT, 1f, 3));
 
         ImageView img = new ImageView(c);
         img.setScaleType(ImageView.ScaleType.CENTER_CROP);
@@ -40,34 +40,31 @@ public class ProductCard extends LinearLayout {
         controls.setGravity(Gravity.END);
         FrameLayout.LayoutParams clp = new FrameLayout.LayoutParams(
                 LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT, Gravity.TOP | Gravity.END);
-        clp.topMargin = Theme.dp(c, 4);
-        clp.setMarginEnd(Theme.dp(c, 4));
+        clp.setMargins(0, Theme.dp(c, 8), Theme.dp(c, 8), 0);
         plate.addView(controls, clp);
 
         if (p.count > 0) {
             FrameLayout add = circle(c, IconView.PLUS, Theme.INK);
-            add.setContentDescription((Lang.ar() ? "أضف للحقيبة: " : "Add to bag: ") + p.displayName());
             add.setOnClickListener(new OnClickListener() {
                 @Override public void onClick(View v) {
                     if (l != null) l.onAdd(p);
                 }
             });
-            LinearLayout.LayoutParams alp = new LinearLayout.LayoutParams(Theme.dp(c, 48), Theme.dp(c, 48));
-            alp.bottomMargin = Theme.dp(c, 4);
+            LinearLayout.LayoutParams alp = new LinearLayout.LayoutParams(Theme.dp(c, 34), Theme.dp(c, 34));
+            alp.bottomMargin = Theme.dp(c, 8);
             controls.addView(add, alp);
         }
 
         wish = new IconView(c).icon(IconView.HEART).weight(1.5f);
         FrameLayout wishWrap = new FrameLayout(c);
-        wishWrap.setBackground(Theme.round(c, Theme.PAPER, 0));
+        wishWrap.setBackground(Theme.oval(c, Theme.PAPER3));
         wishWrap.addView(wish, new FrameLayout.LayoutParams(Theme.dp(c, 17), Theme.dp(c, 17), Gravity.CENTER));
-        wishWrap.setContentDescription(Lang.ar() ? "المفضلة" : "Wishlist");
         wishWrap.setOnClickListener(new OnClickListener() {
             @Override public void onClick(View v) {
                 if (l != null) l.onWish(p);
             }
         });
-        controls.addView(wishWrap, new LinearLayout.LayoutParams(Theme.dp(c, 48), Theme.dp(c, 48)));
+        controls.addView(wishWrap, new LinearLayout.LayoutParams(Theme.dp(c, 34), Theme.dp(c, 34)));
         paintWish();
 
         if (p.count <= 0) {
@@ -88,7 +85,6 @@ public class ProductCard extends LinearLayout {
             plate.addView(low, olp);
         }
 
-        plate.setContentDescription(p.displayName());
         plate.setOnClickListener(new OnClickListener() {
             @Override public void onClick(View v) {
                 if (l != null) l.onOpen(p);
@@ -97,19 +93,24 @@ public class ProductCard extends LinearLayout {
         addView(plate, new LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT));
 
         LinearLayout meta = Ui.column(c);
-        meta.addView(Ui.hairline(c));
-        meta.addView(Ui.spacer(c, 9));
-        TextView name = Ui.display(c, p.displayName(), 17f, Theme.INK);
+        meta.setPadding(0, Theme.dp(c, 9), 0, 0);
+        TextView name = Ui.display(c, p.displayName(), 14.5f, Theme.INK);
         name.setMaxLines(2);
         meta.addView(name, new LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT));
-        meta.addView(Ui.spacer(c, 4));
-        meta.addView(Ui.money(c, p.price, 13f, Theme.INK));
+        LinearLayout foot = Ui.row(c);
+        foot.setPadding(0, Theme.dp(c, 4), 0, 0);
+        TextView cat = Ui.text(c, p.cat().displayName().toUpperCase(Lang.ar() ? new java.util.Locale("ar") : java.util.Locale.US),
+                9f, Theme.INK_SOFT, Theme.body(c));
+        cat.setLetterSpacing(0.12f);
+        foot.addView(cat, new LinearLayout.LayoutParams(0, LayoutParams.WRAP_CONTENT, 1f));
+        foot.addView(Ui.money(c, p.price, 12f, Theme.INK));
+        meta.addView(foot, new LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT));
         addView(meta, new LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT));
     }
 
     private FrameLayout circle(Context c, int icon, int color) {
         FrameLayout f = new FrameLayout(c);
-        f.setBackground(Theme.round(c, Theme.PAPER, 0));
+        f.setBackground(Theme.oval(c, Theme.PAPER3));
         IconView iv = new IconView(c).icon(icon).color(color).weight(1.9f);
         f.addView(iv, new FrameLayout.LayoutParams(Theme.dp(c, 15), Theme.dp(c, 15), Gravity.CENTER));
         f.setClickable(true);

@@ -10,8 +10,9 @@ In order, once he decides to pay the US$25. Nothing here has been done yet.
 - A real Android phone with the Play Store, for device verification and for testing the
   release later.
 - The bundle: `KAYAN-2.2.aab` from the GitHub release `v2.2`.
-- The upload keystore and its password, kept outside the repository (see `docs/play/build.md`).
-  It becomes the upload key.
+- A NEW upload keystore (the pre-3.0 key was published in the repo and is
+  compromised), referenced from gitignored `keystore.properties`, kept outside
+  the repository. It becomes the upload key.
 
 ## 1. Create the developer account (about 30 minutes, mostly waiting)
 
@@ -72,7 +73,7 @@ New personal developer accounts must run a closed test with at least 12 testers 
 opted in for 14 days before production access is granted.
 
 1. **Internal testing** > create a release > upload `KAYAN-2.2.aab`.
-   - Enrol in Play App Signing when asked; upload key = the KAYAN upload keystore.
+   - Enrol in Play App Signing when asked; upload key = your new keystore.
    - Paste the release notes from `listing.md`.
    - Add himself as an internal tester, install from the opt-in link on a real phone, and
      place one order to confirm the published build works.

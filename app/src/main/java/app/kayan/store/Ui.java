@@ -42,10 +42,7 @@ public final class Ui {
     }
 
     public static TextView display(Context c, String s, float sp, int color) {
-        TextView t = text(c, s, sp, color, Theme.displayRegular(c));
-        if (Lang.ar()) t.setIncludeFontPadding(true);
-        else t.setLetterSpacing(-.035f);
-        return t;
+        return text(c, s, sp, color, Theme.display(c));
     }
 
     public static TextView body(Context c, String s, float sp, int color) {
@@ -73,7 +70,7 @@ public final class Ui {
     public static LinearLayout kicker(Context c, String s) {
         LinearLayout r = row(c);
         View dot = new View(c);
-        dot.setBackgroundColor(Theme.ACCENT);
+        dot.setBackground(Theme.oval(c, Theme.ACCENT));
         LinearLayout.LayoutParams dlp = new LinearLayout.LayoutParams(Theme.dp(c, 6), Theme.dp(c, 6));
         dlp.setMarginEnd(Theme.dp(c, 8));
         r.addView(dot, dlp);
@@ -87,15 +84,10 @@ public final class Ui {
         return v;
     }
 
-    /** A rule is always one hairline tall, whatever layout params the caller passes. */
     public static View hairline(Context c) {
-        final int thickness = Math.max(1, Theme.dp(c, 0.8f));
-        View v = new View(c) {
-            @Override protected void onMeasure(int w, int h) {
-                setMeasuredDimension(MeasureSpec.getSize(w), thickness);
-            }
-        };
+        View v = new View(c);
         v.setBackgroundColor(Theme.LINE_SOFT);
+        v.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Math.max(1, Theme.dp(c, 0.8f))));
         return v;
     }
 
@@ -114,12 +106,11 @@ public final class Ui {
     public static TextView button(Context c, String s, boolean primary) {
         TextView t = text(c, s, 14f, primary ? Theme.PAPER : Theme.INK, Theme.bodyStrong(c));
         t.setGravity(Gravity.CENTER);
-        t.setMinHeight(Theme.dp(c, 48));
         t.setPadding(Theme.dp(c, 18), Theme.dp(c, 16), Theme.dp(c, 18), Theme.dp(c, 16));
         if (primary) {
-            t.setBackground(pressable(c, Theme.INK, 0, Theme.alpha(0xFFFFFFFF, 0.18f)));
+            t.setBackground(pressable(c, Theme.INK, 999, Theme.alpha(0xFFFFFFFF, 0.18f)));
         } else {
-            GradientDrawable bg = Theme.outline(c, Theme.PAPER3, Theme.INK, 1f, 0);
+            GradientDrawable bg = Theme.outline(c, Theme.PAPER3, Theme.INK, 1f, 999);
             t.setBackground(new RippleDrawable(ColorStateList.valueOf(Theme.alpha(Theme.INK, 0.10f)), bg, null));
         }
         t.setClickable(true);
@@ -130,9 +121,8 @@ public final class Ui {
     public static TextView ghostButton(Context c, String s) {
         TextView t = text(c, s, 13f, Theme.INK, Theme.bodyStrong(c));
         t.setGravity(Gravity.CENTER);
-        t.setMinHeight(Theme.dp(c, 48));
         t.setPadding(Theme.dp(c, 14), Theme.dp(c, 11), Theme.dp(c, 14), Theme.dp(c, 11));
-        GradientDrawable bg = Theme.outline(c, 0x00000000, Theme.LINE, 1f, 0);
+        GradientDrawable bg = Theme.outline(c, 0x00000000, Theme.LINE, 1f, 999);
         t.setBackground(new RippleDrawable(ColorStateList.valueOf(Theme.alpha(Theme.INK, 0.10f)), bg, null));
         t.setClickable(true);
         return t;
@@ -141,11 +131,10 @@ public final class Ui {
     public static TextView pill(Context c, String s, boolean active) {
         TextView t = text(c, s, 12f, active ? Theme.PAPER : Theme.INK, Theme.bodyStrong(c));
         t.setGravity(Gravity.CENTER);
-        t.setMinHeight(Theme.dp(c, 48));
         t.setPadding(Theme.dp(c, 12), Theme.dp(c, 8), Theme.dp(c, 12), Theme.dp(c, 8));
         GradientDrawable bg = active
-                ? Theme.round(c, Theme.INK, 0)
-                : Theme.outline(c, 0x00000000, Theme.LINE, 1f, 0);
+                ? Theme.round(c, Theme.INK, 999)
+                : Theme.outline(c, 0x00000000, Theme.LINE, 1f, 999);
         t.setBackground(new RippleDrawable(ColorStateList.valueOf(Theme.alpha(Theme.INK, 0.10f)), bg, null));
         t.setClickable(true);
         return t;
@@ -154,11 +143,10 @@ public final class Ui {
     public static TextView chip(Context c, String s, boolean active) {
         TextView t = text(c, s, 12.5f, active ? Theme.PAPER : Theme.INK, active ? Theme.bodyStrong(c) : Theme.body(c));
         t.setGravity(Gravity.CENTER);
-        t.setMinHeight(Theme.dp(c, 48));
         t.setPadding(Theme.dp(c, 13), Theme.dp(c, 9), Theme.dp(c, 13), Theme.dp(c, 9));
         GradientDrawable bg = active
-                ? Theme.round(c, Theme.INK, 0)
-                : Theme.outline(c, 0x00000000, Theme.LINE, 1f, 0);
+                ? Theme.round(c, Theme.INK, 999)
+                : Theme.outline(c, 0x00000000, Theme.LINE, 1f, 999);
         t.setBackground(new RippleDrawable(ColorStateList.valueOf(Theme.alpha(Theme.INK, 0.10f)), bg, null));
         t.setClickable(true);
         return t;
@@ -167,15 +155,12 @@ public final class Ui {
     public static EditText field(Context c, String hint) {
         EditText e = new EditText(c);
         e.setHint(hint);
-        e.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f);
+        e.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14.5f);
         e.setTypeface(Theme.body(c));
         e.setTextColor(Theme.INK);
         e.setHintTextColor(Theme.INK_MUTE);
-        e.setMinHeight(Theme.dp(c, 52));
-        e.setBackgroundTintList(new ColorStateList(new int[][]{new int[]{android.R.attr.state_focused},new int[]{}},
-                new int[]{Theme.ACCENT, Theme.LINE}));
-        e.setPaddingRelative(0, Theme.dp(c, 8), 0, Theme.dp(c, 9));
-        e.setTextDirection(View.TEXT_DIRECTION_FIRST_STRONG);
+        e.setBackground(Theme.outline(c, Theme.PAPER3, Theme.LINE, 1f, 12));
+        e.setPadding(Theme.dp(c, 14), Theme.dp(c, 14), Theme.dp(c, 14), Theme.dp(c, 14));
         e.setSingleLine(true);
         e.setInputType(InputType.TYPE_CLASS_TEXT);
         e.setIncludeFontPadding(false);
@@ -197,7 +182,6 @@ public final class Ui {
     public static EditText phoneField(Context c, String hint) {
         EditText e = field(c, hint);
         e.setInputType(InputType.TYPE_CLASS_PHONE);
-        e.setTextDirection(View.TEXT_DIRECTION_LTR);
         return e;
     }
 
@@ -208,18 +192,6 @@ public final class Ui {
     public static String money(int value) {
         String n = String.format(java.util.Locale.US, "%,d", value);
         return Lang.ar() ? n + " ج.م" : "EGP " + n;
-    }
-
-    public static boolean motionEnabled() {
-        return android.os.Build.VERSION.SDK_INT >= 26 && android.animation.ValueAnimator.areAnimatorsEnabled();
-    }
-
-    public static void arrive(View view) {
-        if (!motionEnabled() || !view.isAttachedToWindow()) return;
-        view.setTranslationY(Theme.dp(view.getContext(), 12));
-        view.setAlpha(.65f);
-        view.animate().translationY(0).alpha(1).setDuration(320)
-                .setInterpolator(new android.view.animation.DecelerateInterpolator(1.7f)).start();
     }
 
     public static void toast(Context c, String msg) {

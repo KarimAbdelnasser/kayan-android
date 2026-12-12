@@ -9,16 +9,39 @@ import java.util.HashMap;
 import java.util.Map;
 
 public final class Theme {
-    public static final int PAPER = 0xFFF5EFE6;
-    public static final int PAPER2 = 0xFFEBE0D1;
-    public static final int PAPER3 = 0xFFFCF8F1;
-    public static final int INK = 0xFF18130F;
-    public static final int INK_SOFT = 0xFF514438;
-    public static final int INK_MUTE = 0xFF756455;
-    public static final int LINE = 0xFFCBBCAA;
-    public static final int LINE_SOFT = 0xFFE3D6C5;
-    public static final int ACCENT = 0xFFAE391F;
-    public static final int DEEP = 0xFF30211D;
+    public static int PAPER = 0xFFF1EBE1;
+    public static int PAPER2 = 0xFFE8E0D3;
+    public static int PAPER3 = 0xFFFBF8F2;
+    public static int INK = 0xFF14120F;
+    public static int INK_SOFT = 0xFF55504A;
+    public static int INK_MUTE = 0xFF8A8377;
+    public static int LINE = 0xFFCFC5B5;
+    public static int LINE_SOFT = 0xFFDED5C7;
+    public static int ACCENT = 0xFFD0451F;
+    public static int DEEP = 0xFF17332C;
+
+    public static boolean dark = false;
+
+    /** Light is the paper original; dark is the same ink-and-paper language after hours. */
+    public static void apply(Context c) {
+        dark = c.getSharedPreferences("kayan", Context.MODE_PRIVATE).getBoolean("dark", false);
+        if (dark) {
+            PAPER = 0xFF161310; PAPER2 = 0xFF201B15; PAPER3 = 0xFF26201A;
+            INK = 0xFFF1EBE1; INK_SOFT = 0xFFD8CEBE; INK_MUTE = 0xFFA39A89;
+            LINE = 0xFF453D31; LINE_SOFT = 0xFF322B22;
+            ACCENT = 0xFFF0643A; DEEP = 0xFF7FC7B2;
+        } else {
+            PAPER = 0xFFF1EBE1; PAPER2 = 0xFFE8E0D3; PAPER3 = 0xFFFBF8F2;
+            INK = 0xFF14120F; INK_SOFT = 0xFF55504A; INK_MUTE = 0xFF8A8377;
+            LINE = 0xFFCFC5B5; LINE_SOFT = 0xFFDED5C7;
+            ACCENT = 0xFFD0451F; DEEP = 0xFF17332C;
+        }
+    }
+
+    public static void toggleDark(Context c) {
+        c.getSharedPreferences("kayan", Context.MODE_PRIVATE).edit().putBoolean("dark", !dark).apply();
+        apply(c);
+    }
 
     private static final Map<String, Typeface> CACHE = new HashMap<>();
 

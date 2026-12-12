@@ -1,10 +1,5 @@
 plugins { id 'com.android.application' }
 
-// Signing details live in keystore.properties at the repo root: gitignored, never committed.
-def signingProps = new Properties()
-def signingPropsFile = rootProject.file('keystore.properties')
-if (signingPropsFile.exists()) signingPropsFile.withInputStream { signingProps.load(it) }
-
 android {
     namespace 'app.kayan.store'
     compileSdk 36
@@ -13,17 +8,23 @@ android {
         applicationId 'app.kayan.store'
         minSdk 24
         targetSdk 36
-        versionCode 8
-        versionName '2.5'
+        versionCode 7
+        versionName '3.0.0'
     }
 
+    // Signing secrets live outside the repo: copy keystore.properties.example
+    // to keystore.properties (gitignored) or set KAYAN_* environment variables.
     signingConfigs {
         release {
-            if (signingPropsFile.exists()) {
-                storeFile file(signingProps['storeFile'])
-                storePassword signingProps['storePassword']
-                keyAlias signingProps['keyAlias']
-                keyPassword signingProps['keyPassword']
+            def props = new Properties()
+            def propsFile = rootProject.file('keystore.properties')
+            if (propsFile.exists()) props.load(new FileInputStream(propsFile))
+            def store = props.getProperty('storeFile') ?: System.getenv('KAYAN_STORE_FILE')
+            if (store) {
+                storeFile file(store)
+                storePassword props.getProperty('storePassword') ?: System.getenv('KAYAN_STORE_PASSWORD')
+                keyAlias props.getProperty('keyAlias') ?: System.getenv('KAYAN_KEY_ALIAS')
+                keyPassword props.getProperty('keyPassword') ?: System.getenv('KAYAN_KEY_PASSWORD')
             }
         }
     }
@@ -31,8 +32,10 @@ android {
     buildTypes {
         debug { }
         release {
-            minifyEnabled false
-            signingConfig signingPropsFile.exists() ? signingConfigs.release : null
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            signingConfig signingConfigs.release
         }
     }
 

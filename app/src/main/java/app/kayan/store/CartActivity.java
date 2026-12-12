@@ -39,13 +39,13 @@ public class CartActivity extends BaseActivity {
         page.removeAllViews();
         List<CartItem> items = Store.cart();
 
-        page.addView(Ui.display(this, Lang.t("bag.title"), 37f, Theme.INK), Ui.matchWrap());
+        page.addView(Ui.display(this, Lang.t("bag.title"), 30f, Theme.INK), Ui.matchWrap());
         page.addView(Ui.spacer(this, 6));
         page.addView(Ui.body(this, Lang.t("bag.cod"), 12f, Theme.INK_MUTE), Ui.matchWrap());
         page.addView(Ui.spacer(this, 18));
 
         if (items.isEmpty()) {
-            page.addView(Ui.hairline(this));
+            page.addView(Ui.hairline(this), Ui.matchWrap());
             page.addView(Ui.spacer(this, 24));
             page.addView(Ui.body(this, Lang.t("bag.empty"), 15f, Theme.INK_SOFT), Ui.matchWrap());
             page.addView(Ui.spacer(this, 18));
@@ -58,12 +58,14 @@ public class CartActivity extends BaseActivity {
             return;
         }
 
-        page.addView(Ui.hairline(this));
+        page.addView(Ui.hairline(this), Ui.matchWrap());
         for (CartItem item : items) {
             page.addView(line(item), Ui.matchWrap());
-            page.addView(Ui.hairline(this));
+            page.addView(Ui.hairline(this), Ui.matchWrap());
         }
 
+        page.addView(Ui.spacer(this, 18));
+        page.addView(freeDeliveryProgress(), Ui.matchWrap());
         page.addView(Ui.spacer(this, 18));
         LinearLayout total = Ui.row(this);
         total.addView(Ui.display(this, Lang.t("bag.subtotal"), 17f, Theme.INK));
@@ -74,6 +76,30 @@ public class CartActivity extends BaseActivity {
         page.addView(Ui.body(this, Lang.t("co.orderNote"), 11.5f, Theme.INK_MUTE), Ui.matchWrap());
 
         setSticky(checkoutBar());
+    }
+
+    /** Progress toward free delivery (EGP 1,500, matching the web store). */
+    private View freeDeliveryProgress() {
+        final int threshold = 1500;
+        int total = Store.cartTotal();
+        LinearLayout box = Ui.column(this);
+        box.setBackground(Theme.outline(this, Theme.PAPER3, Theme.LINE_SOFT, 1f, 10));
+        box.setPadding(dp(14), dp(12), dp(14), dp(12));
+        String msg = total >= threshold
+                ? Lang.t("bag.freeDone")
+                : Lang.t("bag.freeLeft", "n", Ui.money(threshold - total));
+        box.addView(Ui.strong(this, msg, 13f, total >= threshold ? Theme.DEEP : Theme.INK), Ui.matchWrap());
+        box.addView(Ui.spacer(this, 8));
+        LinearLayout track = Ui.row(this);
+        track.setBackground(Theme.round(this, Theme.PAPER2, 999));
+        float frac = Math.min(1f, total / (float) threshold);
+        View fill = new View(this);
+        fill.setBackground(Theme.round(this, total >= threshold ? Theme.DEEP : Theme.ACCENT, 999));
+        track.addView(fill, new LinearLayout.LayoutParams(0, dp(6), Math.max(0.02f, frac)));
+        track.addView(new View(this),
+                new LinearLayout.LayoutParams(0, dp(6), 1f - Math.max(0.02f, frac)));
+        box.addView(track, Ui.matchWrap());
+        return box;
     }
 
     private void setStickyGone() {
@@ -99,7 +125,7 @@ public class CartActivity extends BaseActivity {
         row.setPadding(0, dp(14), 0, dp(14));
 
         FrameLayout thumbWrap = new FrameLayout(this);
-        thumbWrap.setBackground(Theme.outline(this, Theme.PAPER2, Theme.LINE_SOFT, 1f, 0));
+        thumbWrap.setBackground(Theme.outline(this, Theme.PAPER2, Theme.LINE_SOFT, 1f, 3));
         ImageView img = new ImageView(this);
         img.setScaleType(ImageView.ScaleType.CENTER_CROP);
         thumbWrap.addView(img, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
@@ -113,28 +139,26 @@ public class CartActivity extends BaseActivity {
 
         LinearLayout body = Ui.column(this);
         body.addView(Ui.display(this, item.displayName(), 15f, Theme.INK), Ui.matchWrap());
-        TextView price = Ui.money(this, item.price * item.qty, 12.5f, Theme.INK_SOFT);
+        TextView price = Ui.money(this, item.price, 12.5f, Theme.INK_SOFT);
         price.setPadding(0, dp(3), 0, 0);
         body.addView(price, Ui.matchWrap());
 
         LinearLayout qtyRow = Ui.row(this);
         qtyRow.setPadding(0, dp(8), 0, 0);
         LinearLayout stepper = Ui.row(this);
-        stepper.setBackground(Theme.outline(this, Theme.PAPER3, Theme.LINE, 1f, 0));
+        stepper.setBackground(Theme.outline(this, Theme.PAPER3, Theme.LINE, 1f, 999));
         stepper.setPaddingRelative(dp(3), dp(3), dp(3), dp(3));
         View dec = step(IconView.MINUS, item, -1);
         View inc = step(IconView.PLUS, item, 1);
         TextView qv = Ui.strong(this, String.valueOf(item.qty), 12.5f, Theme.INK);
         qv.setGravity(Gravity.CENTER);
-        stepper.addView(dec, new LinearLayout.LayoutParams(dp(48), dp(48)));
-        stepper.addView(qv, new LinearLayout.LayoutParams(dp(22), dp(48)));
-        stepper.addView(inc, new LinearLayout.LayoutParams(dp(48), dp(48)));
+        stepper.addView(dec, new LinearLayout.LayoutParams(dp(26), dp(26)));
+        stepper.addView(qv, new LinearLayout.LayoutParams(dp(24), dp(26)));
+        stepper.addView(inc, new LinearLayout.LayoutParams(dp(26), dp(26)));
         qtyRow.addView(stepper);
 
         TextView remove = Ui.text(this, Lang.t("bag.remove"), 11f, Theme.INK_MUTE, Theme.body(this));
-        remove.setMinHeight(dp(48));
-        remove.setGravity(Gravity.CENTER_VERTICAL);
-        remove.setPaddingRelative(dp(8), 0, 0, 0);
+        remove.setPadding(dp(12), 0, 0, 0);
         remove.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
                 Store.setQty(item.id, 0);
@@ -145,6 +169,9 @@ public class CartActivity extends BaseActivity {
         qtyRow.addView(remove);
         body.addView(qtyRow, Ui.matchWrap());
         row.addView(body, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+
+        TextView lineTotal = Ui.money(this, item.price * item.qty, 13f, Theme.INK);
+        row.addView(lineTotal);
         return row;
     }
 

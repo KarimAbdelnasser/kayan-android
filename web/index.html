@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KAYAN — كيان</title>
+<meta name="description" content="KAYAN storefront: thirty-two objects across six departments. Demo storefront, cash on delivery.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4a38'/%3E%3Ctext x='32' y='43' font-size='34' text-anchor='middle' fill='%23f3ead8' font-family='Georgia'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="demo-bar" id="demoBar"></div>
+<header class="topbar">
+  <button class="brand" data-nav="home" aria-label="KAYAN home">
+    <span class="brand-mark">ك</span><span class="brand-word">كيان<small>KAYAN</small></span>
+  </button>
+  <nav class="main-nav" id="mainNav"></nav>
+  <div class="top-actions">
+    <button class="icon-btn" id="searchBtn" aria-label="Search"></button>
+    <button class="pill-btn" id="langBtn"></button>
+    <button class="icon-btn" id="themeBtn" aria-label="Theme"></button>
+    <button class="icon-btn badge-btn" id="wishBtn" aria-label="Wishlist"></button>
+    <button class="icon-btn badge-btn" id="bagBtn" aria-label="Bag"></button>
+  </div>
+</header>
+<main id="app" tabindex="-1"></main>
+<footer class="footer" id="footer"></footer>
+<nav class="mobile-nav" id="mobileNav"></nav>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" hidden aria-live="polite"></aside>
+<div class="toast" id="toast" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>

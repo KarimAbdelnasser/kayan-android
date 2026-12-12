@@ -86,7 +86,7 @@ public class ProductActivity extends BaseActivity {
         page.removeAllViews();
         Cat cat = product.cat();
 
-        final AspectFrame plate = new AspectFrame(this).ratio(.97f);
+        final AspectFrame plate = new AspectFrame(this).ratio(1.2f);
         plate.setBackgroundColor(Theme.PAPER2);
         final ImageView img = new ImageView(this);
         img.setScaleType(ImageView.ScaleType.CENTER_CROP);
@@ -110,10 +110,10 @@ public class ProductActivity extends BaseActivity {
         info.addView(crumb, Ui.matchWrap());
 
         info.addView(Ui.spacer(this, 10));
-        info.addView(Ui.display(this, product.displayName(), 34f, Theme.INK), Ui.matchWrap());
+        info.addView(Ui.display(this, product.displayName(), 26f, Theme.INK), Ui.matchWrap());
         info.addView(Ui.spacer(this, 8));
         if (chosen == null && !product.variants.isEmpty()) chosen = firstAvailable();
-        priceView = Ui.display(this, Ui.money(priceNow()), 22f, Theme.INK);
+        priceView = Ui.money(this, priceNow(), 15f, Theme.INK);
         info.addView(priceView, Ui.matchWrap());
         info.addView(Ui.spacer(this, 8));
         stockView = Ui.body(this, stockTextNow(), 12.5f, stockNow() > 5 ? Theme.INK_SOFT : Theme.ACCENT);
@@ -152,11 +152,10 @@ public class ProductActivity extends BaseActivity {
         relatedBlock = Ui.column(this);
         relatedBlock.setPaddingRelative(dp(18), 0, dp(18), dp(28));
         // a sticky buy bar floats over the page, so the last block ends above it
-        page.setPaddingRelative(0, 0, 0, dp(16));
+        page.setPaddingRelative(0, 0, 0, dp(96));
         page.addView(relatedBlock, Ui.matchWrap());
 
         paintGallery();
-        Ui.arrive(plate);
 
         if (product.count <= 0) {
             TextView out = Ui.button(this, Lang.t("pdp.out"), true);
@@ -173,15 +172,15 @@ public class ProductActivity extends BaseActivity {
         bar.setPaddingRelative(dp(18), dp(10), dp(18), dp(12));
 
         LinearLayout stepper = Ui.row(this);
-        stepper.setBackground(Theme.outline(this, Theme.PAPER3, Theme.LINE, 1f, 0));
+        stepper.setBackground(Theme.outline(this, Theme.PAPER3, Theme.LINE, 1f, 999));
         stepper.setPaddingRelative(dp(4), dp(4), dp(4), dp(4));
         View dec = stepButton(IconView.MINUS);
         View inc = stepButton(IconView.PLUS);
         qtyVal = Ui.strong(this, String.valueOf(qty), 13f, Theme.INK);
         qtyVal.setGravity(Gravity.CENTER);
-        stepper.addView(dec, new LinearLayout.LayoutParams(dp(48), dp(48)));
-        stepper.addView(qtyVal, new LinearLayout.LayoutParams(dp(22), dp(48)));
-        stepper.addView(inc, new LinearLayout.LayoutParams(dp(48), dp(48)));
+        stepper.addView(dec, new LinearLayout.LayoutParams(dp(30), dp(30)));
+        stepper.addView(qtyVal, new LinearLayout.LayoutParams(dp(26), dp(30)));
+        stepper.addView(inc, new LinearLayout.LayoutParams(dp(30), dp(30)));
         LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         slp.setMarginEnd(dp(10));
         bar.addView(stepper, slp);
@@ -193,6 +192,7 @@ public class ProductActivity extends BaseActivity {
                 else Store.add(product, qty);
                 refreshBag();
                 Ui.toast(ProductActivity.this, Lang.ar() ? "اتضاف للشنطة" : "Added to bag");
+                startActivity(new android.content.Intent(ProductActivity.this, CartActivity.class));
             }
         });
         bar.addView(addBtn, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
@@ -308,8 +308,7 @@ public class ProductActivity extends BaseActivity {
                     12.5f, on ? Theme.PAPER : Theme.INK, Theme.bodyStrong(this));
             chip.setGravity(Gravity.CENTER);
             chip.setPadding(dp(14), dp(9), dp(14), dp(9));
-            chip.setMinHeight(dp(48));
-            chip.setBackground(Theme.outline(this, on ? Theme.INK : Theme.PAPER3, on ? Theme.INK : Theme.LINE, 1f, 0));
+            chip.setBackground(Theme.outline(this, on ? Theme.INK : Theme.PAPER3, on ? Theme.INK : Theme.LINE, 1f, 999));
             if (v.stock <= 0) chip.setAlpha(0.4f);
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             lp.setMarginEnd(dp(8));

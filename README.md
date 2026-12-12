@@ -26,6 +26,7 @@ Product photography and fonts are bundled in the APK so the shelf renders offlin
 - Account: sign in, create account, my orders, saved addresses, delete account
 - Wishlist, kept on the device and mirrored to the account when signed in
 - Arabic and English with true right-to-left layout, Egyptian Arabic copy, EGP prices
+- Light and dark themes, shop sorting, free-delivery progress in the bag
 
 No WebView anywhere: every screen is an Android view hierarchy built in Java against the
 framework UI toolkit, with hand-drawn vector icons and the site's own typography (Fraunces
@@ -52,6 +53,16 @@ so UI changes are checked by looking at pixels rather than trusting the layout c
 the store listing, plus a shot of the account deletion confirmation. `python3 make_graphics.py`
 turns those into the Play graphics under `docs/play/graphics/`.
 
+## Web storefront
+
+`web/` is a standalone no-build storefront (vanilla HTML/CSS/JS): Arabic-first RTL with an
+English toggle, light/dark themes, departments, shop search/filters/sorting, product pages
+with variants and reviews, wishlist and bag drawers, checkout with delivery zones, the
+`KAYAN10` coupon and cash on delivery, plus order confirmation/tracking and a demo account.
+It ships with bundled sample data matching the app's 32-object catalogue and is clearly
+labelled as a demo; no real orders are placed. Serve it with any static host, e.g.
+`python3 -m http.server -d web 8080`.
+
 ## API
 
 The same endpoints the website uses: `/product/search`, `/product/:id`, `/checkout`,
@@ -64,9 +75,10 @@ The same endpoints the website uses: `/product/search`, `/product/:id`, `/checko
     gradle :app:assembleRelease
     gradle :app:bundleRelease
 
-Version 2.3 ships both: `KAYAN-2.3.apk` for installing by hand and `KAYAN-2.3.aab` for
-Google Play, which only accepts bundles for new apps. The 2.2 files are attached to the
-GitHub release `v2.2`; 2.3 is `versionCode 6`. Attach future builds the same way; the personal token used to publish this repo has
+Version 3.0.0 (`versionCode 7`) adds a dark theme, shop sorting and a
+free-delivery progress bar in the bag, matching the web store. Build both
+`KAYAN-3.0.apk` for installing by hand and `KAYAN-3.0.aab` for Google Play,
+which only accepts bundles for new apps. Attach future builds the same way; the personal token used to publish this repo has
 no `workflow` scope, so the workflow file is not in the tree.
 
 ## Google Play
@@ -83,16 +95,14 @@ MIT, see LICENSE. The KAYAN name, copy and product photography belong to the sto
 
 ## Signing
 
-Release builds read their signing details from `keystore.properties` at the repo root. That
-file is gitignored and must never be committed; `keystore.properties.example` shows its four
-keys. The upload keystore itself is kept outside this repository.
+Release signing secrets are **not** in this repository. Copy
+`keystore.properties.example` to `keystore.properties` (gitignored), point it
+at your upload keystore, and build:
 
-- certificate: `CN=Karim Alaraby, OU=KAYAN, O=KAYAN, L=Beni Suef, ST=Beni Suef, C=EG`
-- certificate SHA-256: `fb5e93bfcd5a9c5292c895eb2fa734588b1eda117b836ffe53b053dd79df5447`
-- valid until 2054
+    gradle :app:bundleRelease
 
-This key is the app's identity on Google Play. With Play App Signing, which is mandatory
-for new apps uploaded as a bundle, it is the upload key: Google keeps the signing key and
-re-signs for devices, but it still identifies who may upload, and an update signed with a
-different key is rejected. Keep the keystore and its password somewhere safe outside
-this repository: if it is lost, the listing can never be updated again without a key reset.
+> **Security note (3.0):** before 3.0, a signing keystore and its password
+> were committed to this public repository. That key must be treated as
+> compromised: generate a new upload key before any Google Play upload, and
+> never commit a keystore or password again. Git history still contains the
+> old key; rewriting history is a separate decision for the repo owner.
