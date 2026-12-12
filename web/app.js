@@ -108,6 +108,7 @@ const ICONS={
  kettle:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 10h9l1.5 10h-12Z"/><path d="M7 12 3.5 9.5M16.5 12c2.5 0 4-1.6 4-3.5M9 10c0-3 6-3 6 0"/></svg>',
  pen:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m5 19 1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L9 18Z"/><path d="m14.5 6.5 3 3"/></svg>',
 };
+const LOGO_SVG=`<span class="brand-mark"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M15 38V10" stroke="#f3e5bd" stroke-width="5" stroke-linecap="round"/><path d="M33 11 18.5 24" stroke="#f3e5bd" stroke-width="5" stroke-linecap="round"/><path d="M21 26.5 34 38" stroke="#e0683c" stroke-width="5" stroke-linecap="round"/><circle cx="35.5" cy="10.5" r="3.4" fill="#d9ab4e"/></svg></span>`;
 let state={
  lang:localStorage.getItem('kayan-lang')||'ar',
  theme:localStorage.getItem('kayan-theme')||'light',
@@ -117,7 +118,7 @@ let state={
  product:null,variant:null,qty:1,gallery:0,zone:'z1',coupon:false,order:null,drawer:null,
 };
 const $=s=>document.querySelector(s);
-const IMG_BASE='https://cdn.jsdelivr.net/gh/KarimAbdelnasser/kayan-android@feat/kayan-3-modern/app/src/main/assets/img/';
+const IMG_BASE='img/'; /* v4: images ship with the site, no CDN */
 const IMG={"Wireless Headphones": "kayan-01-headphones.webp", "Mechanical Keyboard": "kayan-02-keyboard.webp", "USB-C Charger 65W": "kayan-03-charger.webp", "Running Shoes": "kayan-04-shoes.webp", "Denim Jacket": "kayan-05-jacket.webp", "Cotton T-Shirt": "kayan-06-tshirt.webp", "Stainless Water Bottle": "kayan-07-bottle.webp", "Desk Lamp": "kayan-08-lamp.webp", "Portable Speaker": "kayan-speaker.webp", "Instant Camera": "kayan-camera.webp", "Earbuds": "kayan-earbuds.webp", "Canvas Tote": "kayan-tote.webp", "Wool Overshirt": "kayan-overshirt.webp", "Leather Belt": "kayan-belt.webp", "Stoneware Vase": "kayan-vase.webp", "Linen Throw": "kayan-throw.webp", "Wall Clock": "kayan-clock.webp", "Oak Side Table": "kayan-table.webp", "Cast Iron Skillet": "kayan-skillet.webp", "Pour-Over Kettle": "kayan-kettle.webp", "Chef's Knife": "kayan-knife.webp", "Mortar and Pestle": "kayan-mortar.webp", "Stoneware Mugs": "kayan-mugs.webp", "Linen Apron": "kayan-apron.webp", "Weekender Bag": "kayan-weekender.webp", "Passport Wallet": "kayan-wallet.webp", "Packing Cubes": "kayan-cubes.webp", "Insulated Flask": "kayan-flask.webp", "Linen Notebook": "kayan-notebook.webp", "Brass Pen": "kayan-pen.webp", "Desk Tray": "kayan-tray.webp", "Pocket Notebooks": "kayan-notes.webp"};
 const t=()=>T[state.lang];
 const dept=id=>DEPTS.find(d=>d.id===id);
@@ -131,10 +132,11 @@ function save(){localStorage.setItem('kayan-bag',JSON.stringify(state.bag));loca
  localStorage.setItem('kayan-lang',state.lang);localStorage.setItem('kayan-theme',state.theme);}
 function art(p,seed=0){
  const f=IMG[p.name];
- if(f)return `<img class="photo" src="${IMG_BASE}${seed?f.replace('.webp','@d.webp'):f}" alt="${esc(pname(p))}" loading="lazy" onerror="this.onerror=null;this.src='${IMG_BASE}${f}'">`;
- return `<div class="photo-fallback">KAYAN</div>`;
+ const src=f?(seed?f.replace('.webp','@d.webp'):f):'placeholder.webp';
+ return `<img class="photo" src="${IMG_BASE}${src}" alt="${esc(pname(p))}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${IMG_BASE}placeholder.webp';this.classList.add('photo-missing')">`;
 }
-function stars(p){const full=Math.round(p.rating);return `<div class="stars">${'★'.repeat(full)}${'☆'.repeat(5-full)}<span>${p.rating} · ${p.reviews}</span></div>`}
+const starSvg=on=>`<svg class="star-ic ${on?'on':''}" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9l-5.4 2.9 1.1-6.1L3.2 9.4l6.1-.8Z"/></svg>`;
+function stars(p){const full=Math.round(p.rating);return `<div class="stars">${[1,2,3,4,5].map(i=>starSvg(i<=full)).join('')}<span>${p.rating} · ${p.reviews}</span></div>`}
 function stockNote(p){const s=p.variants.reduce((a,v)=>a+v.stock,0);
  if(s===0)return `<div class="stock-note low">${t().out}</div>`;
  if(s<=15)return `<div class="stock-note low">${t().left} ${s} ${t().only}</div>`;
@@ -172,7 +174,7 @@ function chrome(){
    if(b.dataset.nav==='bag')return openDrawer('bag');
    if(b.dataset.nav==='wishlist')return openDrawer('wish');
    go(b.dataset.nav);});
- $('#footer').innerHTML=`<div><div class="brand-word">KAYAN</div><p>${t().footerNote}</p></div>
+ $('#footer').innerHTML=`<div><div class="footer-brand">${LOGO_SVG}<span class="brand-word">${state.lang==='ar'?'كيان':'KAYAN'}<small>${state.lang==='ar'?'KAYAN':'كيان'}</small></span></div><p>${t().footerNote}</p></div>
   <div>${t().ship}<br>${t().cod} · ${t().freeShip}</div>`;
  save();
 }
@@ -208,7 +210,7 @@ function viewHome(){
     <div style="flex:1"><b>${esc(pname(shelf[1]))}</b><div style="color:var(--muted);font-size:13.5px">${t().shelf}</div></div>
     <b>${money(shelf[1].price)}</b></div></div>
  </div></section>
- <div class="marquee"><div class="marquee-track">${(DEPTS.map(d=>`<span>${esc(dname(d))}</span><i>✦</i>`).join('')).repeat(3)}</div></div>
+ <div class="marquee"><div class="marquee-track">${(DEPTS.map(d=>`<span>${esc(dname(d))}</span><i aria-hidden="true">◆</i>`).join('')).repeat(3)}</div></div>
  <section class="wrap section"><div class="section-head"><div><h2>${t().depts}</h2><p>${t().deptsSub}</p></div>
   <button class="btn ghost" data-nav="shop">${t().seeAll}</button></div>
   <div class="dept-grid">${DEPTS.map(d=>{const n=PRODUCTS.filter(p=>p.cat===d.id).length;
@@ -251,7 +253,7 @@ function viewProduct(){const p=state.product||PRODUCTS[0];state.product=p;
  if(!state.variant)state.variant=p.variants[0];
  const related=PRODUCTS.filter(x=>x.cat===p.cat&&x.id!==p.id).slice(0,4);
  const wished=state.wish.includes(p.id);
- return `<section class="wrap"><button class="back-link" data-nav="shop">← ${t().back}</button>
+ return `<section class="wrap"><button class="back-link" data-nav="shop"><span class="back-arrow" aria-hidden="true">←</span> ${t().back}</button>
  <div class="pdp"><div class="gallery rise">
    <div class="main-art"><div class="thumb" style="--tint:${dept(p.cat).tint}">${art(p,state.gallery)}
     <span class="tag">${esc(dname(dept(p.cat)))}</span></div></div>
@@ -259,7 +261,7 @@ function viewProduct(){const p=state.product||PRODUCTS[0];state.product=p;
      <span class="thumb" style="--tint:${dept(p.cat).tint}">${art(p,i)}</span></button>`).join('')}</div>
    <div class="reviews"><h2 style="font-size:25px;margin-bottom:8px">${t().reviews}</h2>${stars(p)}
     ${REVIEWS.map(r=>{const [name,text]=state.lang==='ar'?r.ar:r.en;
-     return `<div class="review"><div class="review-head"><span>${esc(name)}</span><span style="color:var(--brass)">${'★'.repeat(r.stars)}</span></div><p>${esc(text)}</p></div>`}).join('')}
+     return `<div class="review"><div class="review-head"><span>${esc(name)}</span><span style="color:var(--brass)">${[1,2,3,4,5].map(i=>starSvg(i<=r.stars)).join('')}</span></div><p>${esc(text)}</p></div>`}).join('')}
    </div></div>
   <div class="pdp-info rise"><div class="eyebrow">${esc(dname(dept(p.cat)))}</div>
    <h1>${esc(pname(p))}</h1>${stars(p)}<p class="desc">${esc(pdesc(p))}</p>
@@ -302,7 +304,9 @@ function lineHtml(l,i){const p=prod(l.id),v=p.variants.find(x=>x.id===l.variant)
  <button class="remove-btn" data-line-remove="${i}">${t().remove}</button></div>
  <b>${money(p.price*l.qty)}</b></div>`;}
 function openDrawer(kind){state.drawer=kind;const d=$('#drawer'),s=$('#scrim');
- s.hidden=false;d.hidden=false;
+ const wasOpen=!d.hidden;
+ s.hidden=false;d.hidden=false;document.body.classList.add('locked');
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{d.classList.add('open');s.classList.add('open');}));
  if(kind==='bag'){
   d.innerHTML=`<div class="drawer-head"><h2>${t().yourBag}</h2><button class="icon-btn" data-close aria-label="${t().close}">${ICONS.x}</button></div>
   <div class="drawer-body">${state.bag.length?progressHtml()+state.bag.map(lineHtml).join('')
@@ -320,7 +324,10 @@ function openDrawer(kind){state.drawer=kind;const d=$('#drawer'),s=$('#scrim');
  }
  bind(d);
 }
-function closeDrawer(){state.drawer=null;$('#drawer').hidden=true;$('#scrim').hidden=true;}
+function closeDrawer(){if(!state.drawer&&$('#drawer').hidden)return;state.drawer=null;
+ const d=$('#drawer'),s=$('#scrim');d.classList.remove('open');s.classList.remove('open');
+ document.body.classList.remove('locked');
+ setTimeout(()=>{if(!state.drawer){d.hidden=true;s.hidden=true;}},340);}
 function toast(msg){const el=$('#toast');el.textContent=msg;el.hidden=false;
  clearTimeout(toast._h);toast._h=setTimeout(()=>el.hidden=true,2400);}
 function addToBag(id,variantId,qty=1){const p=prod(id);
@@ -452,4 +459,23 @@ $('#searchBtn').onclick=()=>{go('shop');setTimeout(()=>{const s=$('#searchInput'
 $('#scrim').onclick=closeDrawer;
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer();});
 document.querySelector('.brand').onclick=()=>go('home');
+/* v4 keyboard: hide bottom nav + toast while typing, track visual viewport */
+(function(){
+ const vv=window.visualViewport;
+ function kb(){
+   const h=vv?vv.height:window.innerHeight;
+   document.documentElement.style.setProperty('--vvh',h+'px');
+   const focused=document.activeElement&&document.activeElement.matches('input,textarea,select');
+   const open=(vv&&(window.innerHeight-vv.height>120))||focused;
+   document.body.classList.toggle('kb-open',!!open);
+ }
+ if(vv){vv.addEventListener('resize',kb);vv.addEventListener('scroll',kb);} window.addEventListener('resize',kb);
+ document.addEventListener('focusin',e=>{
+   if(e.target.matches('input,textarea,select')){document.body.classList.add('kb-open');
+     setTimeout(()=>e.target.scrollIntoView({block:'center',behavior:'smooth'}),280);}});
+ document.addEventListener('focusout',()=>setTimeout(()=>{
+   if(!document.activeElement||!document.activeElement.matches('input,textarea,select'))
+     document.body.classList.remove('kb-open');kb();},60));
+ kb();
+})();
 render();
